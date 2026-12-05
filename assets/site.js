@@ -3,7 +3,7 @@
 const CONFIG = {
   // ID del formulario de Tally: es la parte final del enlace (https://tally.so/r/XXXXXX -> 'XXXXXX').
   // El formulario necesita un campo oculto llamado "perfil" (valores: jugador, entrenador, club).
-  tallyFormId: '',
+  tallyFormId: 'DqdjQN',
   email: '',      // p. ej. 'hola@entrepadel.es'
   whatsapp: '',   // solo números con prefijo, p. ej. '34600000000'
   instagram: ''   // usuario sin @, p. ej. 'entrepadel'

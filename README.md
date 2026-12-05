@@ -17,7 +17,7 @@ Web estática, sin build:
 
 ## Antes de hacerla pública
 
-- [ ] Crear el formulario en Tally (ver abajo) y poner su ID en `assets/site.js` → `tallyFormId`.
+- [x] Crear el formulario en Tally (ver abajo) y poner su ID en `assets/site.js` → `tallyFormId`. Publicado: `https://tally.so/r/DqdjQN`.
 - [ ] Rellenar el contacto en `assets/site.js` (email, WhatsApp, Instagram). Lo que quede vacío no se muestra.
 - [ ] Rellenar los huecos de `aviso-legal.html` y `privacidad.html` (titular, NIF, domicilio, email). La LSSI exige el aviso legal desde que la web existe.
 - [ ] Aceptar el acuerdo de tratamiento de datos (DPA) de Tally y guardar una copia (`legal/interno/encargados_tratamiento.md`).
@@ -33,7 +33,7 @@ La web pasa a Tally el perfil de la persona (`jugador`, `entrenador` o `club`) e
    - Email: tipo email, obligatoria.
    - Teléfono: tipo teléfono, opcional.
    - Ciudad o zona: respuesta corta, obligatoria.
-4. Añade un bloque de **lógica condicional** por perfil, "si `perfil` es `jugador`… mostrar":
+4. Añade un bloque de **lógica condicional** por perfil, "si `perfil` **no es** `jugador` → ocultar bloques…" (en Tally, "mostrar bloques" no oculta nada si los bloques no se han marcado antes como ocultos; con "no es → ocultar" no hace falta):
    - **jugador:** Nivel aproximado (desplegable: Iniciación, Intermedio bajo, Intermedio, Intermedio alto, Avanzado, No lo sé). Cuándo podrías entrenar (casillas: Mañanas, Mediodía, Tardes, Fines de semana).
    - **entrenador:** Club o clubes donde das clase (respuesta corta). ¿Tienes titulación? (opción única: Sí, En curso, No).
    - **club:** Nombre del club (corta). Número de pistas (número). Tu cargo (corta).
