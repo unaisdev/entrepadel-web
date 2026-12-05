@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrepadel · Entrena en grupo de cuatro</title>
+<meta name="description" content="Entrepadel junta a jugadores de pádel sin grupo en grupos de cuatro con entrenador verificado. Cada uno paga su parte. Llega en 2027.">
+<meta property="og:title" content="Entrepadel · Entrena en grupo de cuatro">
+<meta property="og:description" content="Grupos de cuatro jugadores de tu nivel, con entrenador verificado y pista reservada. Cada uno paga su parte.">
+<meta name="theme-color" content="#12553A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23D7F25C'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%2312553A'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: friendly, sporty, clear; speaks to players first, then coaches and clubs.
+IDEA: a padel court seen from above, where four loose dots become one group with a coach.
+PICTURE: the app on a phone over a green court, showing a full group of 4 and its coach.
+COLOUR and TYPE: court green #12553A, lime ball #D7F25C, ground #F5F6F1; Archivo expanded titles, Archivo text.
+LAYOUT: green hero with court lines, audience switch, how-it-works, three audience bands, price, trust, FAQ, 2027 + contact, footer.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#F5F6F1,#0F1712);--card:light-dark(#FFFFFF,#16211A);--ink:light-dark(#14201A,#E9EFE9);--mut:light-dark(#55625A,#A7B4AB);
+--line:light-dark(#DCE2DA,#2A3A30);--green:#12553A;--deep:light-dark(#12553A,#0B3D29);--lime:#D7F25C;--soft:light-dark(#E6F0EA,#1C3326);--chip:light-dark(#D9DED8,#33423A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-stretch:118%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:20px;line-height:1.2;font-stretch:110%}
+p{margin:0 0 12px;max-width:62ch}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{font-size:18.5px;color:var(--mut)}
+/* top bar */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#F2F7F1}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none}
+.logo{width:30px;height:30px;border-radius:9px;background:var(--lime);display:grid;place-items:center;flex:none}
+.logo:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--green)}
+.links{display:flex;gap:4px;align-items:center}
+.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
+.links a:hover,.links a:focus-visible{background:#ffffff1a;outline:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:#14201A;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:46px;border:0;font:inherit;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.links .btn{padding:8px 16px;min-height:40px}
+/* hero */
+.hero{background:var(--deep);color:#F2F7F1;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40px -10% auto auto;width:70%;height:140%;border:2px solid #ffffff14;border-radius:8px;transform:rotate(-8deg)}
+.hero:after{content:"";position:absolute;top:-40px;bottom:-40px;right:30%;border-left:2px solid #ffffff14;transform:rotate(-8deg)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .lead{color:#CFE0D4;margin-top:18px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border-radius:999px;padding:6px 14px;font-size:14.5px;margin-bottom:20px}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;font-size:14.5px;color:#CFE0D4;align-items:center}
+.who a{border:1px solid #3F7A5E;border-radius:999px;padding:8px 14px;text-decoration:none;color:#E6F0EA;min-height:40px;display:inline-flex;align-items:center}
+.who a:hover,.who a:focus-visible{background:#ffffff14;outline:none}
+/* phone */
+.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:390/780;background:#0A0F0C;border-radius:46px;padding:11px;box-shadow:0 40px 80px -30px #000c,inset 0 0 0 2px #2A3A30;position:relative}
+.scr{height:100%;border-radius:36px;background:#F5F6F1;color:#14201A;overflow:hidden;display:flex;flex-direction:column;padding:44px 16px 16px;gap:12px;position:relative}
+.scr:before{content:"";position:absolute;top:10px;left:50%;width:90px;height:24px;border-radius:999px;background:#0A0F0C;transform:translateX(-50%)}
+.scr small{font-size:12.5px;color:#55625A}
+.scr .h{font-weight:800;font-stretch:115%;font-size:21px;line-height:1.1}
+.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 0 #DCE2DA}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#E6F0EA;color:#12553A;white-space:nowrap}
+.pill.l{background:#D7F25C;color:#14201A}
+.ppl{display:flex;margin:12px 0 4px}
+.ppl span{width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;margin-right:-8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;animation:join .5s both}
+.coach{display:flex;gap:10px;align-items:center}
+.av{width:42px;height:42px;border-radius:50%;background:#12553A;color:#D7F25C;display:grid;place-items:center;font-weight:800;flex:none}
+.scr .pay{margin-top:auto;background:#12553A;color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.scr .pay b{color:#D7F25C;white-space:nowrap}
+@keyframes join{from{opacity:0;transform:translateY(8px) scale(.7)}}
+@media (prefers-reduced-motion:reduce){.ppl span{animation:none}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step svg{width:100%;height:84px;display:block;margin-bottom:14px}
+.step p{font-size:15.5px;color:var(--mut);margin:6px 0 0}
+/* audience */
+.aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.aud.rev .txt{order:2}
+.alt{background:var(--card)}
+.kicker{font-weight:700;color:var(--green);margin-bottom:10px;display:block}
+:root[data-theme=dark] .kicker{color:var(--lime)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:var(--lime)}}
+.lst{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
+.lst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
+.lst li:before{content:"";width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.lst b{display:block}
+.lst span span{color:var(--mut)}
+.panel{background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,28px)}
+.mini{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mini+.mini{margin-top:10px}
+.mini b{display:block;font-size:15.5px}.mini span{font-size:14px;color:var(--mut)}
+.mini em{font-style:normal;font-weight:800;font-stretch:115%;font-size:18px;white-space:nowrap}
+.stars{color:#C9A400;letter-spacing:2px;white-space:nowrap}
+.week{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;font-size:12.5px;color:var(--mut)}
+.week .d{text-align:center}.week .t{text-align:right;padding-right:4px;line-height:24px}
+.week i{height:24px;border-radius:6px;background:var(--chip)}
+.week i.f{background:transparent;border:1.5px dashed var(--line)}
+.week i.e{background:var(--lime)}
+/* price */
+.money{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
+.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.total b{font-size:clamp(40px,6vw,56px);font-stretch:118%;line-height:1;white-space:nowrap}
+.total span{color:var(--mut)}
+.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:6px 0 14px}
+.bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
+.rows{display:grid;gap:8px;font-size:15.5px}
+.rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.rows span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
+.small{font-size:13.5px;color:var(--mut)}
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
+.trust div{border-top:3px solid var(--green);padding-top:14px}
+.trust p{font-size:15.5px;color:var(--mut);margin-top:6px}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
+summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+details p{color:var(--mut)}
+/* launch */
+.launch{background:var(--deep);color:#F2F7F1;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.launch p{color:#CFE0D4}
+.time{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.time li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
+.time li:before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--lime);margin-top:4px;background:var(--deep);position:relative;z-index:1}
+.time li:not(:last-child):after{content:"";position:absolute;left:7.5px;top:20px;bottom:0;border-left:2px solid #3F7A5E}
+.time li.now:before{background:var(--lime)}
+.time b{display:block}.time span{color:#CFE0D4;font-size:15px}
+.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.contact .btn.ghost{color:#F2F7F1}
+.soon{font-size:15px;color:#CFE0D4;border:1.5px dashed #3F7A5E;border-radius:14px;padding:12px 16px}
+footer{padding:28px max(5vw,16px) 44px;color:var(--mut);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:14px}
+footer a{text-decoration:none}footer a:hover{text-decoration:underline}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:960px){.links a:not(.btn){display:none}.hero .wrap,.aud,.faq,.launch{grid-template-columns:minmax(0,1fr)}.aud.rev .txt{order:0}.steps,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.steps,.trust{grid-template-columns:minmax(0,1fr)}.phone{width:min(290px,100%)}.bar div{font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><span class="logo" aria-hidden="true"></span>Entrepadel</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#como">Cómo funciona</a><a href="#jugadores">Jugadores</a><a href="#entrenadores">Entrenadores</a><a href="#clubes">Clubes</a><a href="#dudas">Dudas</a>
+      <a class="btn" href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Llega en 2027</span>
+      <h1>Entrena en grupo de cuatro, aunque vengas solo</h1>
+      <p class="lead">Entrepadel te junta con tres jugadores de tu nivel y un entrenador verificado, en un club cerca de ti. La pista queda reservada y cada uno paga solo su parte.</p>
+      <div class="cta"><a class="btn" href="#contacto">Quiero enterarme</a><a class="btn ghost" href="#como">Cómo funciona</a></div>
+      <div class="who"><span>Soy</span><a href="#jugadores">jugador</a><a href="#entrenadores">entrenador</a><a href="#clubes">un club</a></div>
+    </div>
+    <div class="phone" role="img" aria-label="La app de Entrepadel mostrando un grupo completo de cuatro jugadores con su entrenador">
+      <div class="scr">
+        <div><small>Tu grupo · nivel 3,0 – 3,5</small><div class="h">Martes 19 h<br>Club de ejemplo</div></div>
+        <div class="card">
+          <div class="row"><b>Grupo completo</b><span class="pill l">4 de 4</span></div>
+          <div class="ppl" id="ppl"></div>
+          <small>Cada martes · pista + clase</small>
+        </div>
+        <div class="card">
+          <div class="coach"><span class="av">MR</span><div><b>Marc R.</b><br><small>Entrenador verificado · 4,9 ★</small></div></div>
+        </div>
+        <div class="card row"><small>Pista reservada</small><span class="pill">Pista 3</span></div>
+        <div class="pay"><span>Tu parte</span><b>17,50 €</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap">
+    <h2>Cómo funciona</h2>
+    <p class="lead">De jugador suelto a grupo con entrenador, en cuatro pasos y sin mensajes de WhatsApp.</p>
+    <div class="steps">
+      <div class="step">
+        <svg viewBox="0 0 200 84" aria-hidden="true"><rect x="40" y="6" width="120" height="72" rx="14" fill="var(--soft)"/><rect x="54" y="20" width="56" height="10" rx="5" fill="#12553A"/><rect x="54" y="38" width="92" height="8" rx="4" fill="var(--chip)"/><rect x="54" y="52" width="70" height="8" rx="4" fill="var(--chip)"/><circle cx="138" cy="25" r="9" fill="#D7F25C"/></svg>
+        <h3>Abre o únete a un grupo</h3>
+        <p>Dinos tu nivel, tu zona y cuándo puedes. Clase suelta o cada semana.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 84" aria-hidden="true"><rect x="30" y="8" width="140" height="68" rx="10" fill="#12553A"/><line x1="100" y1="8" x2="100" y2="76" stroke="#E6F0EA" stroke-width="2"/><rect x="30" y="8" width="140" height="68" rx="10" fill="none" stroke="#E6F0EA" stroke-width="2"/><g fill="#D7F25C" stroke="#0D3A27" stroke-width="2"><circle cx="62" cy="28" r="9"/><circle cx="62" cy="56" r="9"/><circle cx="138" cy="28" r="9"/><circle cx="138" cy="56" r="9"/></g></svg>
+        <h3>Se completa con cuatro</h3>
+        <p>Juntamos a jugadores de nivel parecido hasta llenar el grupo.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 84" aria-hidden="true"><rect x="22" y="12" width="74" height="60" rx="12" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><rect x="104" y="12" width="74" height="60" rx="12" fill="var(--card)" stroke="#12553A" stroke-width="3"/><circle cx="59" cy="34" r="10" fill="var(--chip)"/><circle cx="141" cy="34" r="10" fill="#12553A"/><rect x="40" y="52" width="38" height="7" rx="3.5" fill="var(--chip)"/><rect x="122" y="52" width="38" height="7" rx="3.5" fill="#12553A"/><circle cx="168" cy="18" r="9" fill="#D7F25C"/><path d="M164 18l3 3 5-6" stroke="#14201A" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+        <h3>Elegís entrenador</h3>
+        <p>Entrenadores verificados os proponen clase, club y hora. El grupo elige.</p>
+      </div>
+      <div class="step">
+        <svg viewBox="0 0 200 84" aria-hidden="true"><rect x="36" y="10" width="128" height="64" rx="12" fill="var(--soft)"/><text x="52" y="36" font-family="Archivo" font-weight="800" font-size="15" fill="#12553A">Martes 19 h</text><text x="52" y="58" font-family="Archivo" font-size="13" fill="var(--mut)">4 × 17,50 €</text><circle cx="146" cy="50" r="12" fill="#12553A"/><path d="M140 50l4 4 8-8" stroke="#D7F25C" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+        <h3>Cada uno paga y a jugar</h3>
+        <p>Cada uno paga su parte. Con los cuatro pagos, la pista queda reservada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="jugadores">
+  <div class="wrap aud">
+    <div class="txt">
+      <span class="kicker">Para jugadores</span>
+      <h2>Mejora con gente de tu nivel, al precio de un grupo</h2>
+      <p>Una clase particular es cara y formar un grupo es difícil. Con Entrepadel solo tienes que decir cuándo puedes.</p>
+      <ul class="lst">
+        <li><span><b>Grupos de tu nivel</b><span>Verificamos tu nivel con una captura de la app donde juegas, para que el grupo esté equilibrado.</span></span></li>
+        <li><span><b>Pagas solo tu parte</b><span>Nadie adelanta el dinero de los demás. La reserva se confirma cuando pagan los cuatro.</span></span></li>
+        <li><span><b>Suelto o cada semana</b><span>Prueba una clase o fija tu grupo los martes a la misma hora.</span></span></li>
+        <li><span><b>Valora al entrenador</b><span>Tras cada clase puntúas y comentas. Las valoraciones ayudan a elegir a los siguientes grupos.</span></span></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Ejemplo de grupos disponibles">
+      <div class="mini"><div><b>Martes 19 h · nivel 3,0</b><span>Falta 1 jugador</span></div><em>3/4</em></div>
+      <div class="mini"><div><b>Jueves 10 h · nivel 2,5</b><span>Cada semana</span></div><em>2/4</em></div>
+      <div class="mini"><div><b>Sábado 11 h · nivel 3,5</b><span>Clase suelta</span></div><em>4/4</em></div>
+      <p class="small" style="margin:12px 0 0">Ejemplo de cómo se verá en la app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="entrenadores">
+  <div class="wrap aud rev">
+    <div class="txt">
+      <span class="kicker">Para entrenadores</span>
+      <h2>Alumnos que llegan solos, y tu clase cobrada</h2>
+      <p>Dedica tu tiempo a entrenar, no a cuadrar grupos ni a perseguir pagos.</p>
+      <ul class="lst">
+        <li><span><b>Grupos ya formados</b><span>Ves grupos completos de tu zona y les propones clase, club y hora.</span></span></li>
+        <li><span><b>Cobro asegurado</b><span>Los jugadores pagan antes de la clase. Tú cobras tu tarifa completa.</span></span></li>
+        <li><span><b>Tu agenda y tus ingresos</b><span>Pasa lista, valora el nivel de cada alumno y sigue lo que ganas cada mes.</span></span></li>
+        <li><span><b>Perfil verificado</b><span>Revisamos identidad, titulación y seguro. Tu perfil muestra cómo te valoran tus alumnos.</span></span></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Ejemplo del panel del entrenador">
+      <div class="mini"><div><b>Hoy 19 h · Grupo 3,0</b><span>Club de ejemplo · Pista 3</span></div><em>+40 €</em></div>
+      <div class="mini"><div><b>Jueves 10 h · Grupo 2,5</b><span>Cada semana</span></div><em>+40 €</em></div>
+      <div class="mini"><div><b>Tu valoración</b><span>Según tus alumnos</span></div><span class="stars" aria-label="4,9 de 5">★★★★★</span></div>
+      <p class="small" style="margin:12px 0 0">Ejemplo de cómo se verá en la app.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="clubes">
+  <div class="wrap aud">
+    <div class="txt">
+      <span class="kicker">Para clubes</span>
+      <h2>Vuestras horas valle, con grupos que pagan la pista</h2>
+      <p>Elegís qué franjas ofrecéis y a qué precio. Entrepadel lleva grupos de cuatro con entrenador y os paga la pista. Sin formar grupos ni cobrar a nadie.</p>
+      <ul class="lst">
+        <li><span><b>Horas vacías ocupadas</b><span>Solo llegan grupos a las franjas que vosotros decidís.</span></span></li>
+        <li><span><b>Jugadores nuevos</b><span>Gente que hoy no reserva porque no tiene grupo.</span></span></li>
+        <li><span><b>Panel del club</b><span>Vuestros entrenadores, las clases reservadas y vuestros datos.</span></span></li>
+        <li><span><b>Piloto en 2027</b><span>Tres meses, sin comisión para el club y sin exclusividad.</span></span></li>
+      </ul>
+    </div>
+    <div class="panel" aria-label="Ejemplo de semana de una pista con huecos llenados por grupos">
+      <div class="week" id="week"></div>
+      <p class="small" style="margin:12px 0 0"><span class="sw" style="background:var(--chip)"></span>Ya reservada <span class="sw" style="background:var(--lime);margin-left:10px"></span>Grupo de Entrepadel · ejemplo ilustrativo</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="precio">
+  <div class="wrap aud">
+    <div class="txt">
+      <h2>Un precio claro, dividido entre cuatro</h2>
+      <p>Clase del entrenador, pista del club y un pequeño servicio de Entrepadel. Antes de pagar ves exactamente qué parte va a cada uno.</p>
+      <p class="small">Precio de ejemplo para una clase de una hora. Cada entrenador y cada club fijan su tarifa.</p>
+    </div>
+    <div class="money">
+      <div class="total"><b>17,50 €</b><span>por jugador</span></div>
+      <div class="bar" role="img" aria-label="Clase 40 euros, pista 24 euros, servicio 6 euros">
+        <div style="width:57.1%;background:#12553A;color:#F2F7F1">Clase 40 €</div>
+        <div style="width:34.3%;background:#D7F25C;color:#14201A">Pista 24 €</div>
+        <div style="width:8.6%;background:var(--chip);color:var(--ink)">6 €</div>
+      </div>
+      <div class="rows">
+        <div><span><i class="sw" style="background:#12553A"></i>Clase, para el entrenador</span><span>40,00 €</span></div>
+        <div><span><i class="sw" style="background:#D7F25C"></i>Pista, para el club</span><span>24,00 €</span></div>
+        <div><span><i class="sw" style="background:var(--chip)"></i>Servicio de Entrepadel</span><span>6,00 €</span></div>
+        <div><b>Total del grupo</b><span>70,00 €</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Pensado para que todos confíen</h2>
+    <div class="trust">
+      <div><h3>Entrenadores verificados</h3><p>Identidad, titulación y seguro de responsabilidad civil revisados antes de dar clase.</p></div>
+      <div><h3>Niveles verificados</h3><p>Cada jugador acredita su nivel para que los grupos estén equilibrados.</p></div>
+      <div><h3>Pagos protegidos</h3><p>El dinero se guarda en una plataforma de pagos hasta que se confirma la clase.</p></div>
+      <div><h3>Valoraciones reales</h3><p>Solo puede valorar quien ha ido a la clase.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="dudas">
+  <div class="wrap faq">
+    <div>
+      <h2>Dudas frecuentes</h2>
+      <p class="lead">Elige quién eres.</p>
+    </div>
+    <div>
+      <div class="tabs" role="tablist" aria-label="Tipo de usuario" id="tabs"></div>
+      <div id="faq" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="contacto" style="padding-top:0">
+  <div class="wrap launch">
+    <div>
+      <h2>Empezamos en 2027</h2>
+      <p>Arrancamos con unos pocos clubes y sus entrenadores. Si quieres jugar, entrenar o que tu club esté entre los primeros, escríbenos.</p>
+      <div class="contact" id="contact"></div>
+    </div>
+    <ol class="time">
+      <li class="now"><span><b>Invierno 2027</b><span>Visitas a clubes y entrenadores</span></span></li>
+      <li><span><b>Inicio de la primavera</b><span>Acuerdos piloto con los primeros clubes</span></span></li>
+      <li><span><b>Primavera 2027</b><span>Primeras clases con la app</span></span></li>
+      <li><span><b>Después del piloto</b><span>Más clubes y más zonas</span></span></li>
+    </ol>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><b>Entrepadel</b> · Grupos de pádel con entrenador</span>
+    <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</footer>
+
+<script>
+{
+  // Rellena aquí los canales de contacto cuando existan. Los vacíos no se muestran.
+  const CONTACT = {
+    email: '',      // p. ej. 'hola@entrepadel.es'
+    whatsapp: '',   // solo números con prefijo, p. ej. '34600000000'
+    instagram: ''   // usuario sin @, p. ej. 'entrepadel'
+  };
+
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const btns = [];
+  if (CONTACT.email) btns.push(`<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`);
+  if (CONTACT.whatsapp) btns.push(`<a class="btn ghost" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>`);
+  if (CONTACT.instagram) btns.push(`<a class="btn ghost" href="https://instagram.com/${esc(CONTACT.instagram)}">Instagram</a>`);
+  document.getElementById('contact').innerHTML = btns.length ? btns.join('') :
+    '<div class="soon">Muy pronto: email, WhatsApp e Instagram de Entrepadel.</div>';
+
+  const cols = ['#12553A','#2F7D57','#C9A400','#55625A'];
+  document.getElementById('ppl').innerHTML = ['AL','JM','SR','TÚ'].map((n,i) =>
+    `<span style="background:${cols[i]};animation-delay:${.3+i*.18}s">${n}</span>`).join('');
+
+  const days = ['L','M','X','J','V'], hrs = [9,10,11,12,16,17,18,19,20];
+  const ep = {'10-1':1,'10-3':1,'11-0':1,'16-2':1,'17-1':1,'17-4':1,'12-4':1};
+  let w = '<span></span>' + days.map(d => `<span class="d">${d}</span>`).join('');
+  for (const h of hrs) {
+    w += `<span class="t">${h}h</span>`;
+    days.forEach((d,i) => { const k = h+'-'+i; w += `<i class="${ep[k] ? 'e' : (h>=18||h===9) ? '' : 'f'}"></i>`; });
+  }
+  document.getElementById('week').innerHTML = w;
+
+  const FAQ = {
+    'Jugador': [
+      ['¿Necesito tener grupo?', 'No. Esa es la idea: te unes a un grupo abierto o abres uno, y la app lo completa con jugadores de tu nivel.'],
+      ['¿Cómo sabéis mi nivel?', 'Te pedimos una captura de tu nivel en la app donde juegas habitualmente. La revisamos y queda marcada como verificada en tu perfil.'],
+      ['¿Qué pasa si el grupo no se completa?', 'No se cobra nada ni se reserva pista. Puedes esperar a que entre alguien más o probar otro horario.'],
+      ['¿Puedo cancelar?', 'Sí, con antelación. Las condiciones exactas de cancelación y reembolso se verán antes de pagar.']
+    ],
+    'Entrenador': [
+      ['¿Qué necesito para darme de alta?', 'Tu identidad, tu titulación de entrenador y un seguro de responsabilidad civil. Lo revisamos antes de que puedas proponer clases.'],
+      ['¿Quién fija el precio?', 'Tú. Propones tu tarifa a cada grupo y el grupo decide.'],
+      ['¿Cuándo cobro?', 'Los jugadores pagan antes de la clase y recibes tu parte después de darla.'],
+      ['Ya trabajo en un club. ¿Puedo usarlo?', 'Sí. Puedes proponer clases en los clubes donde ya das clase, si el club participa.']
+    ],
+    'Club': [
+      ['¿Qué tiene que hacer el club?', 'Elegir qué franjas ofrece, el precio de la pista y una persona de contacto. Nada más.'],
+      ['¿Hay que cambiar el software de reservas?', 'No. En el piloto bloqueamos la pista en vuestro sistema de la forma que os resulte más cómoda.'],
+      ['¿Cuánto cuesta?', 'Durante el piloto de 3 meses, nada para el club. Cobráis vuestra pista como siempre.'],
+      ['¿Compite con nuestros entrenadores?', 'Al contrario: vuestros entrenadores pueden darse de alta y tener prioridad en vuestras pistas.']
+    ]
+  };
+  const tabs = document.getElementById('tabs'), faq = document.getElementById('faq');
+  const show = k => {
+    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+    faq.innerHTML = FAQ[k].map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
+  };
+  tabs.innerHTML = Object.keys(FAQ).map(k => `<button role="tab" data-k="${k}" aria-selected="false">${k}</button>`).join('');
+  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
+  show('Jugador');
+}
+</script>
+</body>
+</html>
