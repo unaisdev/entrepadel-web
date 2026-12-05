@@ -3,885 +3,112 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Entrepadel · Entrena en grupo de cuatro</title>
-<meta name="description" content="Entrepadel junta a jugadores de pádel sin grupo en grupos de cuatro con entrenador verificado. Cada uno paga su parte. Llega en 2027.">
-<meta property="og:title" content="Entrepadel · Entrena en grupo de cuatro">
-<meta property="og:description" content="Grupos de cuatro jugadores de tu nivel, con entrenador verificado y pista reservada. Cada uno paga su parte.">
+<title>Entrepadel · Pádel en grupo de cuatro, con entrenador</title>
+<meta name="description" content="Entrepadel junta a jugadores de pádel de nivel parecido en grupos de cuatro, con entrenador verificado y pista reservada. Cada uno paga su parte. Llegamos en 2027.">
+<link rel="canonical" href="https://unaisdev.github.io/entrepadel-web/">
+<meta property="og:title" content="Entrepadel · Pádel en grupo de cuatro, con entrenador">
+<meta property="og:description" content="Entrepadel junta a jugadores de pádel de nivel parecido en grupos de cuatro, con entrenador verificado y pista reservada. Cada uno paga su parte. Llegamos en 2027.">
 <meta property="og:image" content="https://unaisdev.github.io/entrepadel-web/img/og.png">
+<meta property="og:url" content="https://unaisdev.github.io/entrepadel-web/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#12553A">
+<meta property="og:locale" content="es_ES">
+<meta name="theme-color" content="#0B3D29">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-/*
-VOICE: friendly, sporty, clear; speaks to players first, then coaches and clubs.
-IDEA: the brand illustration system: courts in perspective, faceless players, the ball path as lime dashes, app cards floating.
-PICTURE: hero scene with four players, their coach and floating app cards.
-COLOUR and TYPE: court green #12553A, lime ball #D7F25C, ground #F5F6F1; Space Grotesk titles (the wordmark face), Inter text, as in the app.
-LAYOUT: green hero with court lines, audience switch, how-it-works, three audience bands, price, trust, FAQ, 2027 + contact, footer.
-*/
-:root{color-scheme:light dark;
---bg:light-dark(#F5F6F1,#0F1712);--card:light-dark(#FFFFFF,#16211A);--ink:light-dark(#14201A,#E9EFE9);--mut:light-dark(#55625A,#A7B4AB);
---line:light-dark(#DCE2DA,#2A3A30);--green:#12553A;--deep:light-dark(#12553A,#0B3D29);--lime:#D7F25C;--soft:light-dark(#E6F0EA,#1C3326);--chip:light-dark(#D9DED8,#33423A)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-a{color:inherit}
-h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
-h1{font-size:clamp(38px,6vw,60px)}h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:14px}h3{font-size:20px;line-height:1.2;font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
-p{margin:0 0 12px;max-width:62ch}
-.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-.lead{font-size:18.5px;color:var(--mut)}
-/* top bar */
-.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--deep) 94%,transparent);backdrop-filter:blur(8px);color:#F2F7F1}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;font-size:20px;text-decoration:none}
-.brand .wm{height:34px;width:auto;display:block}
-.links{display:flex;gap:4px;align-items:center}
-.links a{text-decoration:none;font-size:15px;padding:10px 12px;border-radius:999px}
-.links a:hover,.links a:focus-visible{background:#ffffff1a;outline:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--lime);color:#14201A;font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:46px;border:0;font:inherit;font-weight:700;cursor:pointer}
-.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
-.btn:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-.links .btn{padding:8px 16px;min-height:40px}
-/* hero */
-.hero{background:var(--deep);color:#F2F7F1;position:relative;overflow:hidden}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,64px);align-items:center}
-.hero .lead{color:#CFE0D4;margin-top:18px}
-.tag{display:inline-flex;align-items:center;gap:8px;background:#ffffff14;border-radius:999px;padding:6px 14px;font-size:14.5px;margin-bottom:20px}
-.tag i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.who{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;font-size:14.5px;color:#CFE0D4;align-items:center}
-.who a{border:1px solid #3F7A5E;border-radius:999px;padding:8px 14px;text-decoration:none;color:#E6F0EA;min-height:40px;display:inline-flex;align-items:center}
-.who a:hover,.who a:focus-visible{background:#ffffff14;outline:none}
-/* phone */
-.phone{width:min(330px,100%);margin:0 auto;aspect-ratio:390/780;background:#0A0F0C;border-radius:46px;padding:11px;box-shadow:0 40px 80px -30px #000c,inset 0 0 0 2px #2A3A30;position:relative}
-.scr{height:100%;border-radius:36px;background:#F5F6F1;color:#14201A;overflow:hidden;display:flex;flex-direction:column;padding:44px 16px 16px;gap:12px;position:relative}
-.scr:before{content:"";position:absolute;top:10px;left:50%;width:90px;height:24px;border-radius:999px;background:#0A0F0C;transform:translateX(-50%)}
-.scr small{font-size:12.5px;color:#55625A}
-.scr .h{font-weight:800;font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;font-size:21px;line-height:1.1}
-.card{background:#fff;border-radius:18px;padding:14px;box-shadow:0 1px 0 #DCE2DA}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pill{font-size:12px;font-weight:700;border-radius:999px;padding:4px 9px;background:#E6F0EA;color:#12553A;white-space:nowrap}
-.pill.l{background:#D7F25C;color:#14201A}
-.ppl{display:flex;margin:12px 0 4px}
-.ppl span{width:36px;height:36px;border-radius:50%;border:2.5px solid #fff;margin-right:-8px;display:grid;place-items:center;font-size:12.5px;font-weight:700;color:#fff;animation:join .5s both}
-.coach{display:flex;gap:10px;align-items:center}
-.av{width:42px;height:42px;border-radius:50%;background:#12553A;color:#D7F25C;display:grid;place-items:center;font-weight:800;flex:none}
-.scr .pay{margin-top:auto;background:#12553A;color:#fff;border-radius:16px;padding:14px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
-.scr .pay b{color:#D7F25C;white-space:nowrap}
-@keyframes join{from{opacity:0;transform:translateY(8px) scale(.7)}}
-@media (prefers-reduced-motion:reduce){.ppl span{animation:none}}
-.ill{margin:0}.ill svg{width:100%;height:auto;display:block}
-.hero-ill{max-width:620px;justify-self:center;width:100%}
-.step-ill{margin:-6px -6px 10px;border-radius:14px;overflow:hidden}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px;counter-reset:s}
-.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
-
-.step p{font-size:15.5px;color:var(--mut);margin:6px 0 0}
-/* audience */
-.aud{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.aud.rev .txt{order:2}
-.alt{background:var(--card)}
-.kicker{font-weight:700;color:var(--green);margin-bottom:10px;display:block}
-:root[data-theme=dark] .kicker{color:var(--lime)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .kicker{color:var(--lime)}}
-.lst{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:12px}
-.lst li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px}
-.lst li:before{content:"";width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2314201A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-.lst b{display:block}
-.lst span span{color:var(--mut)}
-.panel{background:var(--soft);border-radius:24px;padding:clamp(18px,3vw,28px)}
-.mini{background:var(--card);border-radius:16px;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.mini+.mini{margin-top:10px}
-.mini b{display:block;font-size:15.5px}.mini span{font-size:14px;color:var(--mut)}
-.mini em{font-style:normal;font-weight:800;font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;font-size:18px;white-space:nowrap}
-.stars{color:#C9A400;letter-spacing:2px;white-space:nowrap}
-.week{display:grid;grid-template-columns:34px repeat(5,minmax(0,1fr));gap:4px;font-size:12.5px;color:var(--mut)}
-.week .d{text-align:center}.week .t{text-align:right;padding-right:4px;line-height:24px}
-.week i{height:24px;border-radius:6px;background:var(--chip)}
-.week i.f{background:transparent;border:1.5px dashed var(--line)}
-.week i.e{background:var(--lime)}
-/* price */
-.money{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px}
-.total{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.total b{font-size:clamp(40px,6vw,56px);font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.total span{color:var(--mut)}
-.bar{display:flex;height:46px;border-radius:12px;overflow:hidden;margin:6px 0 14px}
-.bar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden}
-.rows{display:grid;gap:8px;font-size:15.5px}
-.rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
-.rows span:last-child{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:8px;vertical-align:-1px}
-.small{font-size:13.5px;color:var(--mut)}
-/* trust */
-.trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:24px}
-.trust div{border-top:3px solid var(--green);padding-top:14px}
-.trust p{font-size:15.5px;color:var(--mut);margin-top:6px}
-/* faq */
-.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(20px,4vw,56px)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.tabs button{font:inherit;font-size:15px;border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;min-height:42px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff}
-.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-details{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;padding:14px 0;min-height:44px}
-summary:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-details p{color:var(--mut)}
-/* launch */
-.launch{background:var(--deep);color:#F2F7F1;border-radius:28px;padding:clamp(24px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
-.launch p{color:#CFE0D4}
-.time{list-style:none;margin:0;padding:0;display:grid;gap:0}
-.time li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding-bottom:18px;position:relative}
-.time li:before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--lime);margin-top:4px;background:var(--deep);position:relative;z-index:1}
-.time li:not(:last-child):after{content:"";position:absolute;left:7.5px;top:20px;bottom:0;border-left:2px solid #3F7A5E}
-.time li.now:before{background:var(--lime)}
-.time b{display:block}.time span{color:#CFE0D4;font-size:15px}
-.contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-.contact .btn.ghost{color:#F2F7F1}
-.soon{font-size:15px;color:#CFE0D4;border:1.5px dashed #3F7A5E;border-radius:14px;padding:12px 16px}
-footer{padding:28px max(5vw,16px) 44px;color:var(--mut);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
-footer nav{display:flex;flex-wrap:wrap;gap:14px}
-footer a{text-decoration:none}footer a:hover{text-decoration:underline}
-html{scroll-padding-top:70px;scroll-behavior:smooth}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:960px){.links a:not(.btn){display:none}.hero .wrap,.aud,.faq,.launch{grid-template-columns:minmax(0,1fr)}.aud.rev .txt{order:0}.steps,.trust{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.steps,.trust{grid-template-columns:minmax(0,1fr)}.phone{width:min(290px,100%)}.bar div{font-size:12px}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-
+<a class="skip" href="#main">Saltar al contenido</a>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="Entrepadel, inicio"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 582 120" class="wm" aria-hidden="true"><g transform="translate(0.00 0.00) scale(1.0000)">
-  <rect width="120" height="120" rx="34" fill="#D7F25C"/>
-  <rect x="28" y="33" width="64" height="54" rx="7" fill="none" stroke="#12553A" stroke-width="5.5"/>
-  <line x1="60" y1="26" x2="60" y2="94" stroke="#12553A" stroke-width="4.5" stroke-dasharray="5.6 4.8"/>
-  <circle cx="43.5" cy="50" r="6" fill="#12553A"/><circle cx="43.5" cy="70" r="6" fill="#12553A"/>
-  <circle cx="76.5" cy="50" r="6" fill="#12553A"/><circle cx="76.5" cy="70" r="6" fill="#12553A"/>
-</g><g transform="translate(150.00 81.93) scale(0.8600) translate(-4.60 0)">
-  <path d="M29.60 1.40L29.60 1.40Q22.20 1.40 16.55-1.75Q10.90-4.90 7.75-10.65Q4.60-16.40 4.60-24.20L4.60-24.20L4.60-25.40Q4.60-33.20 7.70-38.95Q10.80-44.70 16.40-47.85Q22-51 29.40-51L29.40-51Q36.70-51 42.10-47.75Q47.50-44.50 50.50-38.75Q53.50-33 53.50-25.40L53.50-25.40L53.50-21.10L17.40-21.10Q17.60-16 21.20-12.80Q24.80-9.60 30-9.60L30-9.60Q35.30-9.60 37.80-11.90Q40.30-14.20 41.60-17L41.60-17L51.90-11.60Q50.50-9 47.85-5.95Q45.20-2.90 40.80-0.75Q36.40 1.40 29.60 1.40ZM17.50-30.50L17.50-30.50L40.70-30.50Q40.30-34.80 37.25-37.40Q34.20-40 29.30-40L29.30-40Q24.20-40 21.20-37.40Q18.20-34.80 17.50-30.50ZM75.30 0L62.70 0L62.70-49.60L75.10-49.60L75.10-43.10L76.90-43.10Q78.10-45.70 81.40-48.05Q84.70-50.40 91.40-50.40L91.40-50.40Q97.20-50.40 101.55-47.75Q105.90-45.10 108.30-40.45Q110.70-35.80 110.70-29.60L110.70-29.60L110.70 0L98.10 0L98.10-28.60Q98.10-34.20 95.35-37Q92.60-39.80 87.50-39.80L87.50-39.80Q81.70-39.80 78.50-35.95Q75.30-32.10 75.30-25.20L75.30-25.20L75.30 0ZM155.30 0L141.30 0Q136.40 0 133.35-3.05Q130.30-6.10 130.30-11.20L130.30-11.20L130.30-39.20L117.90-39.20L117.90-49.60L130.30-49.60L130.30-65L142.90-65L142.90-49.60L156.50-49.60L156.50-39.20L142.90-39.20L142.90-13.40Q142.90-10.40 145.70-10.40L145.70-10.40L155.30-10.40L155.30 0ZM178.50 0L165.90 0L165.90-49.60L178.30-49.60L178.30-44L180.10-44Q181.20-47 183.75-48.40Q186.30-49.80 189.70-49.80L189.70-49.80L195.70-49.80L195.70-38.60L189.50-38.60Q184.70-38.60 181.60-36.05Q178.50-33.50 178.50-28.20L178.50-28.20L178.50 0ZM226.10 1.40L226.10 1.40Q218.70 1.40 213.05-1.75Q207.40-4.90 204.25-10.65Q201.10-16.40 201.10-24.20L201.10-24.20L201.10-25.40Q201.10-33.20 204.20-38.95Q207.30-44.70 212.90-47.85Q218.50-51 225.90-51L225.90-51Q233.20-51 238.60-47.75Q244-44.50 247-38.75Q250-33 250-25.40L250-25.40L250-21.10L213.90-21.10Q214.10-16 217.70-12.80Q221.30-9.60 226.50-9.60L226.50-9.60Q231.80-9.60 234.30-11.90Q236.80-14.20 238.10-17L238.10-17L248.40-11.60Q247-9 244.35-5.95Q241.70-2.90 237.30-0.75Q232.90 1.40 226.10 1.40ZM214-30.50L214-30.50L237.20-30.50Q236.80-34.80 233.75-37.40Q230.70-40 225.80-40L225.80-40Q220.70-40 217.70-37.40Q214.70-34.80 214-30.50Z" fill="#FFFFFF"/><path d="M271.80 20L259.20 20L259.20-49.60L271.60-49.60L271.60-43.60L273.40-43.60Q275.10-46.50 278.70-48.75Q282.30-51 289-51L289-51Q295-51 300.10-48.05Q305.20-45.10 308.30-39.40Q311.40-33.70 311.40-25.60L311.40-25.60L311.40-24Q311.40-15.90 308.30-10.20Q305.20-4.50 300.10-1.55Q295 1.40 289 1.40L289 1.40Q284.50 1.40 281.45 0.35Q278.40-0.70 276.55-2.35Q274.70-4 273.60-5.70L273.60-5.70L271.80-5.70L271.80 20ZM285.20-9.60L285.20-9.60Q291.10-9.60 294.95-13.35Q298.80-17.10 298.80-24.30L298.80-24.30L298.80-25.30Q298.80-32.50 294.90-36.25Q291-40 285.20-40L285.20-40Q279.40-40 275.50-36.25Q271.60-32.50 271.60-25.30L271.60-25.30L271.60-24.30Q271.60-17.10 275.50-13.35Q279.40-9.60 285.20-9.60ZM336.40 1.40L336.40 1.40Q331.10 1.40 326.90-0.45Q322.70-2.30 320.25-5.85Q317.80-9.40 317.80-14.50L317.80-14.50Q317.80-19.60 320.25-23.05Q322.70-26.50 327.05-28.25Q331.40-30 337-30L337-30L350.60-30L350.60-32.80Q350.60-36.30 348.40-38.55Q346.20-40.80 341.40-40.80L341.40-40.80Q336.70-40.80 334.40-38.65Q332.10-36.50 331.40-33.10L331.40-33.10L319.80-37Q321-40.80 323.65-43.95Q326.30-47.10 330.75-49.05Q335.20-51 341.60-51L341.60-51Q351.40-51 357.10-46.10Q362.80-41.20 362.80-31.90L362.80-31.90L362.80-13.40Q362.80-10.40 365.60-10.40L365.60-10.40L369.60-10.40L369.60 0L361.20 0Q357.50 0 355.10-1.80Q352.70-3.60 352.70-6.60L352.70-6.60L352.70-6.70L350.80-6.70Q350.40-5.50 349-3.55Q347.60-1.60 344.60-0.10Q341.60 1.40 336.40 1.40ZM338.60-8.80L338.60-8.80Q343.90-8.80 347.25-11.75Q350.60-14.70 350.60-19.60L350.60-19.60L350.60-20.60L337.90-20.60Q334.40-20.60 332.40-19.10Q330.40-17.60 330.40-14.90L330.40-14.90Q330.40-12.20 332.50-10.50Q334.60-8.80 338.60-8.80ZM396.80 1.40L396.80 1.40Q390.90 1.40 385.75-1.55Q380.60-4.50 377.50-10.20Q374.40-15.90 374.40-24L374.40-24L374.40-25.60Q374.40-33.70 377.50-39.40Q380.60-45.10 385.70-48.05Q390.80-51 396.80-51L396.80-51Q401.30-51 404.35-49.95Q407.40-48.90 409.30-47.30Q411.20-45.70 412.20-43.90L412.20-43.90L414-43.90L414-70L426.60-70L426.60 0L414.20 0L414.20-6L412.40-6Q410.70-3.20 407.15-0.90Q403.60 1.40 396.80 1.40ZM400.60-9.60L400.60-9.60Q406.40-9.60 410.30-13.35Q414.20-17.10 414.20-24.30L414.20-24.30L414.20-25.30Q414.20-32.50 410.35-36.25Q406.50-40 400.60-40L400.60-40Q394.80-40 390.90-36.25Q387-32.50 387-25.30L387-25.30L387-24.30Q387-17.10 390.90-13.35Q394.80-9.60 400.60-9.60ZM461.20 1.40L461.20 1.40Q453.80 1.40 448.15-1.75Q442.50-4.90 439.35-10.65Q436.20-16.40 436.20-24.20L436.20-24.20L436.20-25.40Q436.20-33.20 439.30-38.95Q442.40-44.70 448-47.85Q453.60-51 461-51L461-51Q468.30-51 473.70-47.75Q479.10-44.50 482.10-38.75Q485.10-33 485.10-25.40L485.10-25.40L485.10-21.10L449-21.10Q449.20-16 452.80-12.80Q456.40-9.60 461.60-9.60L461.60-9.60Q466.90-9.60 469.40-11.90Q471.90-14.20 473.20-17L473.20-17L483.50-11.60Q482.10-9 479.45-5.95Q476.80-2.90 472.40-0.75Q468 1.40 461.20 1.40ZM449.10-30.50L449.10-30.50L472.30-30.50Q471.90-34.80 468.85-37.40Q465.80-40 460.90-40L460.90-40Q455.80-40 452.80-37.40Q449.80-34.80 449.10-30.50ZM506.90 0L494.30 0L494.30-70L506.90-70L506.90 0Z" fill="#D7F25C"/>
-</g></svg></a>
-    <nav class="links" aria-label="Principal">
-      <a href="#como">Cómo funciona</a><a href="#jugadores">Jugadores</a><a href="#entrenadores">Entrenadores</a><a href="#clubes">Clubes</a><a href="#dudas">Dudas</a>
-      <a class="btn" href="#contacto">Contacto</a>
-    </nav>
+    <a class="brand" href="index.html"><img src="img/logo-sobre-verde.svg" width="155" height="32" alt="Entrepadel, inicio"></a>
+    <nav class="links" aria-label="Principal"><a href="jugadores/index.html">Jugadores</a><a href="entrenadores/index.html">Entrenadores</a><a href="clubes/index.html">Clubes</a><a class="btn" href="#lista">Apúntate</a></nav>
   </div>
 </header>
+<main id="main">
 
-<main id="inicio">
-<section class="band hero">
-  <div class="wrap">
+<section class="hero band" aria-labelledby="h1">
+  <div class="wrap hero-grid">
     <div>
-      <span class="tag"><i></i>Llega en 2027</span>
-      <h1>Entrena en grupo de cuatro, aunque vengas solo</h1>
-      <p class="lead">Entrepadel te junta con tres jugadores de tu nivel y un entrenador verificado, en un club cerca de ti. La pista queda reservada y cada uno paga solo su parte.</p>
-      <div class="cta"><a class="btn" href="#contacto">Quiero enterarme</a><a class="btn ghost" href="#como">Cómo funciona</a></div>
-      <div class="who"><span>Soy</span><a href="#jugadores">jugador</a><a href="#entrenadores">entrenador</a><a href="#clubes">un club</a></div>
+      <span class="tag"><i></i>Llegamos en 2027</span>
+      <h1 id="h1">Pádel en grupo de cuatro, con entrenador y pista, aunque vengas solo.</h1>
+      <p class="lead">Entrepadel junta a jugadores de nivel parecido en grupos de cuatro, les busca un entrenador verificado y reserva la pista. Cada uno paga solo su parte, desde la app.</p>
+      <nav class="doors" aria-label="Elige tu perfil">
+        <a class="door" href="jugadores/index.html"><b>Soy jugador</b><span>Entrena con gente de tu nivel</span><em>Ver →</em></a>
+        <a class="door" href="entrenadores/index.html"><b>Soy entrenador</b><span>Grupos formados y clase cobrada</span><em>Ver →</em></a>
+        <a class="door" href="clubes/index.html"><b>Tengo un club</b><span>Llena las horas vacías</span><em>Ver →</em></a>
+      </nav>
     </div>
-    <figure class="ill hero-ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" role="img" aria-label="Cuatro jugadores en una pista de pádel con su entrenador al lado"><title>Cuatro jugadores en una pista de pádel con su entrenador al lado</title><defs><filter id="ihsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M563.2 220.8 Q578.3 300 561.8 378.2 Q545.2 456.3 473.2 487.7 Q401.2 519.1 325.4 533.3 Q249.6 547.4 186.2 499 Q122.8 450.5 110.5 375.3 Q98.3 300 105.6 221.2 Q113 142.3 183.8 105.2 Q254.6 68 329.4 70 Q404.1 71.9 476.1 106.7 Q548.1 141.5 563.2 220.8 Z" fill="#1B6B49" opacity="1"/>
-<path d="M150 190 L150 130 L490 130 L490 190 Z" fill="#FFFFFF" opacity=".12"/>
-<line x1="235" y1="130" x2="235" y2="190" stroke="#FFFFFF" stroke-width="2" opacity=".25"/>
-<line x1="320" y1="130" x2="320" y2="190" stroke="#FFFFFF" stroke-width="2" opacity=".25"/>
-<line x1="405" y1="130" x2="405" y2="190" stroke="#FFFFFF" stroke-width="2" opacity=".25"/>
-<line x1="150" y1="130" x2="490" y2="130" stroke="#FFFFFF" stroke-width="3" opacity=".35"/>
-<path d="M150 190 L490 190 L600 470 L40 470 Z" fill="#12553A"/>
-<path d="M150 190 L490 190 L600 470 L40 470 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="135.3" y1="227.4" x2="504.7" y2="227.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="66.8" y1="401.8" x2="573.2" y2="401.8" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="320" y1="227.4" x2="320" y2="401.8" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="97.8" y="287.7" width="444.5" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="97.8" y1="297.7" x2="542.2" y2="297.7" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="97.8" y1="287.7" x2="542.2" y2="287.7" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="95.3" y="283.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="539.7" y="283.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<ellipse cx="255" cy="252.2" rx="18.6" ry="4.3" fill="#0B3D29" opacity="0.22"/>
-<path d="M251.3 219.9 L245.1 233.6 L246.3 248.4" fill="none" stroke="#D9A07A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="248.2" cy="249.1" rx="5.6" ry="3" fill="#FFFFFF"/>
-<path d="M258.7 219.9 L264.9 233.6 L263.7 248.4" fill="none" stroke="#D9A07A" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="265.5" cy="249.1" rx="5.6" ry="3" fill="#FFFFFF"/>
-<path d="M245.1 212.5 L264.9 212.5 L266.8 224.3 L255.6 224.3 L255 221.2 L254.4 224.3 L243.2 224.3 Z" fill="#14201A" stroke="#14201A" stroke-width="1.9" stroke-linejoin="round"/>
-<path d="M246.9 193.3 L245.1 205 L252.5 207.5" fill="none" stroke="#D9A07A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M245.7 190.2 Q255 186.4 264.3 190.2 L265.5 213.7 L244.5 213.7 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.7" stroke-linejoin="round"/>
-<circle cx="246.9" cy="195.1" r="4.3" fill="#FFFFFF"/>
-<circle cx="263.1" cy="195.1" r="4.3" fill="#FFFFFF"/>
-<path d="M263.1 193.3 L266.2 205 L258.7 207.5" fill="none" stroke="#D9A07A" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="252.5" y="182.7" width="5" height="6.2" fill="#D9A07A"/>
-<circle cx="255" cy="179" r="8.1" fill="#D9A07A"/>
-<path d="M246.6 180.2 A8.4 8.4 0 0 1 263.4 180.2 Q258.7 173.4 252.5 175.9 Q248.8 177.1 246.6 180.2 Z" fill="#14201A"/>
-<path d="M246.9 177.1 Q255 174.7 263.1 177.1" fill="none" stroke="#FFFFFF" stroke-width="1.9" opacity=".9"/>
-<g transform="translate(258.7 207.5) rotate(-10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="395" cy="256.2" rx="18.6" ry="4.3" fill="#0B3D29" opacity="0.22"/>
-<path d="M398.7 223.9 L404.9 237.6 L403.7 252.4" fill="none" stroke="#6E4630" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="401.8" cy="253.1" rx="5.6" ry="3" fill="#FFFFFF"/>
-<path d="M391.3 223.9 L385.1 237.6 L386.3 252.4" fill="none" stroke="#6E4630" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="384.5" cy="253.1" rx="5.6" ry="3" fill="#FFFFFF"/>
-<path d="M404.9 216.5 L385.1 216.5 L383.2 228.3 L394.4 228.3 L395 225.2 L395.6 228.3 L406.8 228.3 Z" fill="#12553A" stroke="#12553A" stroke-width="1.9" stroke-linejoin="round"/>
-<path d="M403.1 197.3 L404.9 209 L397.5 211.5" fill="none" stroke="#6E4630" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M404.3 194.2 Q395 190.4 385.7 194.2 L384.5 217.7 L405.5 217.7 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="3.7" stroke-linejoin="round"/>
-<circle cx="403.1" cy="199.1" r="4.3" fill="#D7F25C"/>
-<circle cx="386.9" cy="199.1" r="4.3" fill="#D7F25C"/>
-<path d="M386.9 197.3 L383.8 209 L391.3 211.5" fill="none" stroke="#6E4630" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="392.5" y="186.7" width="5" height="6.2" fill="#6E4630"/>
-<ellipse cx="404.9" cy="185.5" rx="3.7" ry="6.2" fill="#3B2A1E" transform="rotate(-20 404.9 183)"/>
-<circle cx="395" cy="183" r="8.1" fill="#6E4630"/>
-<path d="M386.6 184.2 A8.4 8.4 0 0 1 403.4 184.2 Q391.3 177.4 397.5 179.9 Q401.2 181.1 386.6 184.2 Z" fill="#3B2A1E"/>
-<path d="M386.9 181.1 Q395 178.7 403.1 181.1" fill="none" stroke="#FFFFFF" stroke-width="1.9" opacity=".9"/>
-<g transform="translate(391.3 211.5) rotate(10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="200" cy="408.5" rx="28.5" ry="6.6" fill="#0B3D29" opacity="0.22"/>
-<path d="M194.3 359.1 L186.7 381.9 L179.1 402.8" fill="none" stroke="#F2C7A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="181.9" cy="403.7" rx="8.5" ry="4.6" fill="#FFFFFF"/>
-<path d="M205.7 359.1 L213.3 380 L211.4 402.8" fill="none" stroke="#F2C7A5" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="214.2" cy="403.7" rx="8.5" ry="4.6" fill="#FFFFFF"/>
-<path d="M184.8 347.7 L215.2 347.7 L218.1 365.7 L200.9 365.7 L200 361 L199.1 365.7 L181.9 365.7 Z" fill="#14201A" stroke="#14201A" stroke-width="2.8" stroke-linejoin="round"/>
-<path d="M187.7 318.2 L175.3 324.9 L167.7 313.5" fill="none" stroke="#F2C7A5" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M185.8 313.5 Q200 307.8 214.2 313.5 L216.2 349.6 L183.8 349.6 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="5.7" stroke-linejoin="round"/>
-<circle cx="187.7" cy="321.1" r="6.6" fill="#D7F25C"/>
-<circle cx="212.3" cy="321.1" r="6.6" fill="#D7F25C"/>
-<path d="M212.3 318.2 L226.6 309.7 L228.5 288.8" fill="none" stroke="#F2C7A5" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="196.2" y="302.1" width="7.6" height="9.5" fill="#F2C7A5"/>
-<path d="M192.4 292.6 Q181.9 300.2 184.8 319.2 L192.4 317.3 Q190.5 304 194.3 296.4 Z" fill="#C98B3C"/>
-<path d="M207.6 292.6 Q218.1 300.2 215.2 319.2 L207.6 317.3 Q209.5 304 205.7 296.4 Z" fill="#C98B3C"/>
-<circle cx="200" cy="296.4" r="12.3" fill="#F2C7A5"/>
-<path d="M187.2 298.3 A12.8 12.8 0 0 1 212.8 298.3 Q205.7 287.8 196.2 291.6 Q190.5 293.5 187.2 298.3 Z" fill="#C98B3C"/>
-<path d="M187.7 293.5 Q200 289.7 212.3 293.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" opacity=".9"/>
-<g transform="translate(228.5 288.8) rotate(-30) scale(0.9)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="430" cy="414.5" rx="28.5" ry="6.6" fill="#0B3D29" opacity="0.22"/>
-<path d="M435.7 365.1 L445.2 386 L443.3 408.8" fill="none" stroke="#A86B48" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="440.4" cy="409.7" rx="8.5" ry="4.6" fill="#FFFFFF"/>
-<path d="M424.3 365.1 L414.8 386 L416.7 408.8" fill="none" stroke="#A86B48" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="413.8" cy="409.7" rx="8.5" ry="4.6" fill="#FFFFFF"/>
-<path d="M445.2 353.7 L414.8 353.7 L411.9 371.7 L429.1 371.7 L430 367 L430.9 371.7 L448.1 371.7 Z" fill="#12553A" stroke="#12553A" stroke-width="2.8" stroke-linejoin="round"/>
-<path d="M442.4 324.2 L445.2 342.3 L433.8 346.1" fill="none" stroke="#A86B48" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M444.2 319.5 Q430 313.8 415.8 319.5 L413.9 355.6 L446.1 355.6 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5.7" stroke-linejoin="round"/>
-<circle cx="442.4" cy="327.1" r="6.6" fill="#FFFFFF"/>
-<circle cx="417.6" cy="327.1" r="6.6" fill="#FFFFFF"/>
-<path d="M417.6 324.2 L412.9 342.3 L424.3 346.1" fill="none" stroke="#A86B48" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="426.2" y="308.1" width="7.6" height="9.5" fill="#A86B48"/>
-<circle cx="430" cy="302.4" r="12.3" fill="#A86B48"/>
-<path d="M417.2 304.3 A12.8 12.8 0 0 1 442.8 304.3 Q424.3 293.8 433.8 297.6 Q439.5 299.5 417.2 304.3 Z" fill="#14201A"/>
-<path d="M417.6 299.5 Q430 295.7 442.4 299.5" fill="none" stroke="#FFFFFF" stroke-width="2.8" opacity=".9"/>
-<g transform="translate(424.3 346.1) rotate(10) scale(0.9)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="585" cy="392" rx="27" ry="6.3" fill="#0B3D29" opacity="0.22"/>
-<path d="M590.4 345.2 L592.2 366.8 L593.1 386.6" fill="none" stroke="#D9A07A" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="590.4" cy="387.5" rx="8.1" ry="4.3" fill="#FFFFFF"/>
-<path d="M579.6 345.2 L577.8 366.8 L576.9 386.6" fill="none" stroke="#D9A07A" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="574.2" cy="387.5" rx="8.1" ry="4.3" fill="#FFFFFF"/>
-<path d="M599.4 334.4 L570.6 334.4 L567.9 351.5 L584.1 351.5 L585 347 L585.9 351.5 L602.1 351.5 Z" fill="#12553A" stroke="#12553A" stroke-width="2.7" stroke-linejoin="round"/>
-<path d="M596.7 306.5 L595.8 323.6 L583.2 320" fill="none" stroke="#D9A07A" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M598.5 302 Q585 296.6 571.5 302 L569.7 336.2 L600.3 336.2 Z" fill="#14201A" stroke="#14201A" stroke-width="5.4" stroke-linejoin="round"/>
-<circle cx="596.7" cy="309.2" r="6.3" fill="#14201A"/>
-<circle cx="573.3" cy="309.2" r="6.3" fill="#14201A"/>
-<path d="M573.3 306.5 L561.6 305.6 L547.2 298.4" fill="none" stroke="#D9A07A" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="581.4" y="291.2" width="7.2" height="9" fill="#D9A07A"/>
-<circle cx="585" cy="285.8" r="11.7" fill="#D9A07A"/>
-<path d="M572.9 284.9 A12.2 12.2 0 0 1 597.1 284.9 Z" fill="#12553A"/>
-<path d="M581.4 284 L563.4 284.9 L581.4 287.6 Z" fill="#0B3D29"/>
-<rect x="579.6" y="305.6" width="18" height="23.4" rx="2.7" fill="#FFFFFF" transform="rotate(8 583.2 320)"/>
-<rect x="583.2" y="311" width="10.8" height="2.2" rx="1" fill="#12553A" transform="rotate(8 583.2 320)"/>
-<rect x="583.2" y="315.5" width="8.1" height="2.2" rx="1" fill="#E6F0EA" transform="rotate(8 583.2 320)"/>
-<path d="M592.2 302 L585 316.4 L577.8 302" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
-<circle cx="585" cy="317.3" r="2.7" fill="#D7F25C"/>
-
-<path d="M232 318 C 270 150, 380 120, 410 190" fill="none" stroke="#D7F25C" stroke-width="16" stroke-linecap="round" opacity=".16"/><path d="M232 318 C 270 150, 380 120, 410 190" fill="none" stroke="#D7F25C" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 7"/>
-<circle cx="412" cy="192" r="7" fill="#D7F25C"/><path d="M407.1 187.1 Q413.4 192 407.1 196.9" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
-<g transform="rotate(-3 118 61)"><rect x="20" y="26" width="196" height="70" rx="14" fill="#FFFFFF" filter="url(#ihsh)"/><text x="36" y="50" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="13" font-weight="700" fill="#14201A" text-anchor="start">Grupo completo</text><rect x="146" y="37" width="56" height="20" rx="10" fill="#D7F25C"/><text x="174" y="51" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#14201A" text-anchor="middle">4 de 4</text><circle cx="52" cy="72" r="13" fill="#FFFFFF"/><clipPath id="av5272"><circle cx="52" cy="72" r="11"/></clipPath><g clip-path="url(#av5272)"><rect x="39" y="59" width="26" height="26" fill="#E6F0EA"/><ellipse cx="52" cy="84.3" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="52" cy="71" r="5.5" fill="#F2C7A5"/><path d="M46.3 71.3 A5.7 5.7 0 0 1 57.7 71.3 Q52 67.1 46.3 71.3 Z" fill="#C98B3C"/></g><circle cx="76" cy="72" r="13" fill="#FFFFFF"/><clipPath id="av7672"><circle cx="76" cy="72" r="11"/></clipPath><g clip-path="url(#av7672)"><rect x="63" y="59" width="26" height="26" fill="#E6F0EA"/><ellipse cx="76" cy="84.3" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="76" cy="71" r="5.5" fill="#D9A07A"/><path d="M70.3 71.3 A5.7 5.7 0 0 1 81.7 71.3 Q76 67.1 70.3 71.3 Z" fill="#14201A"/></g><circle cx="100" cy="72" r="13" fill="#FFFFFF"/><clipPath id="av10072"><circle cx="100" cy="72" r="11"/></clipPath><g clip-path="url(#av10072)"><rect x="87" y="59" width="26" height="26" fill="#E6F0EA"/><ellipse cx="100" cy="84.3" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="100" cy="71" r="5.5" fill="#6E4630"/><path d="M94.3 71.3 A5.7 5.7 0 0 1 105.7 71.3 Q100 67.1 94.3 71.3 Z" fill="#3B2A1E"/></g><circle cx="124" cy="72" r="13" fill="#FFFFFF"/><clipPath id="av12472"><circle cx="124" cy="72" r="11"/></clipPath><g clip-path="url(#av12472)"><rect x="111" y="59" width="26" height="26" fill="#E6F0EA"/><ellipse cx="124" cy="84.3" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="124" cy="71" r="5.5" fill="#A86B48"/><path d="M118.3 71.3 A5.7 5.7 0 0 1 129.7 71.3 Q124 67.1 118.3 71.3 Z" fill="#14201A"/></g></g>
-<g transform="rotate(3 538 102)"><rect x="458" y="70" width="160" height="64" rx="14" fill="#FFFFFF" filter="url(#ihsh)"/><text x="474" y="94" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#55625A" text-anchor="start">Marc R. · entrenador</text><text x="474" y="118" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#12553A" text-anchor="start">★ 4,9  ·  verificado</text></g>
-<g transform="rotate(-2 112 447)"><rect x="24" y="418" width="176" height="58" rx="14" fill="#D7F25C" filter="url(#ihsh)"/><text x="40" y="442" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#12553A" text-anchor="start">Tu parte</text><text x="40" y="464" font-family="'Space Grotesk', Inter, sans-serif" font-size="18" font-weight="800" fill="#14201A" text-anchor="start">17,50 €</text></g></svg></figure>
+    <img class="hero-art" src="img/ilustraciones/hero.svg" width="480" height="400" alt="Cuatro jugadores entrenan en una pista con su entrenador al lado. Tarjetas de la app: grupo completo, entrenador verificado y tu parte pagada.">
   </div>
 </section>
 
-<section class="band" id="como">
+<section class="band" aria-labelledby="que-t">
+  <div class="wrap split">
+    <div class="txt">
+      <span class="kicker">Qué es Entrepadel</span>
+      <h2 id="que-t">Tres piezas que hoy no se encuentran, juntas en la misma pista</h2>
+      <p class="lead">Hay jugadores que quieren clase y no tienen grupo, entrenadores que pierden horas cuadrando alumnos y pistas vacías por la mañana y a media tarde.</p>
+      <ul class="lst"><li><div><b>Jugadores sin grupo</b><span>que quieren entrenar con gente de su nivel.</span></div></li><li><div><b>Entrenadores verificados</b><span>que reciben grupos ya formados.</span></div></li><li><div><b>Horas libres de los clubes</b><span>que se llenan con clases ya pagadas.</span></div></li></ul>
+    </div>
+    <img class="art" src="img/ilustraciones/tres-piezas.svg" width="416" height="310" alt="Jugadores, entrenador y una pista libre del club se juntan en una misma clase" loading="lazy">
+  </div>
+</section>
+
+<section class="band alt" id="como" aria-labelledby="como-t">
   <div class="wrap">
-    <h2>Cómo funciona</h2>
-    <p class="lead">De jugador suelto a grupo con entrenador, en cuatro pasos y sin mensajes de WhatsApp.</p>
-    <div class="steps">
-      <div class="step">
-        <figure class="ill step-ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Un jugador abre un grupo desde el móvil"><title>Un jugador abre un grupo desde el móvil</title><defs><filter id="is1sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M187.8 71.7 Q199 100 184.8 125.3 Q170.6 150.6 145.3 168.1 Q120 185.6 93.7 169.1 Q67.5 152.5 56.1 126.3 Q44.7 100 52.2 69.9 Q59.7 39.7 89.9 34.4 Q120 29 148.3 36.2 Q176.6 43.4 187.8 71.7 Z" fill="#E6F0EA" opacity="1"/>
-<ellipse cx="92" cy="168" rx="27" ry="6.3" fill="#0B3D29" opacity="0.22"/>
-<path d="M86.6 121.2 L84.8 142.8 L83.9 162.6" fill="none" stroke="#A86B48" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="86.6" cy="163.5" rx="8.1" ry="4.3" fill="#FFFFFF"/>
-<path d="M97.4 121.2 L99.2 142.8 L100.1 162.6" fill="none" stroke="#A86B48" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="102.8" cy="163.5" rx="8.1" ry="4.3" fill="#FFFFFF"/>
-<path d="M77.6 110.4 L106.4 110.4 L109.1 127.5 L92.9 127.5 L92 123 L91.1 127.5 L74.9 127.5 Z" fill="#12553A" stroke="#12553A" stroke-width="2.7" stroke-linejoin="round"/>
-<path d="M80.3 82.5 L79.4 99.6 L90.2 90.6" fill="none" stroke="#A86B48" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M78.5 78 Q92 72.6 105.5 78 L107.3 112.2 L76.7 112.2 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="5.4" stroke-linejoin="round"/>
-<circle cx="80.3" cy="85.2" r="6.3" fill="#D7F25C"/>
-<circle cx="103.7" cy="85.2" r="6.3" fill="#D7F25C"/>
-<path d="M103.7 82.5 L109.1 97.8 L110 112.2" fill="none" stroke="#A86B48" stroke-width="8.1" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="88.4" y="67.2" width="7.2" height="9" fill="#A86B48"/>
-<circle cx="92" cy="61.8" r="11.7" fill="#A86B48"/>
-<path d="M79.8 63.6 A12.2 12.2 0 0 1 104.2 63.6 Q97.4 53.7 88.4 57.3 Q83 59.1 79.8 63.6 Z" fill="#5A3A22"/>
-<path d="M80.3 59.1 Q92 55.5 103.7 59.1" fill="none" stroke="#FFFFFF" stroke-width="2.7" opacity=".9"/>
-<rect x="84.8" y="78" width="10.8" height="18" rx="2.2" fill="#14201A"/>
-<rect x="86.2" y="79.8" width="8.1" height="13.5" rx="1.5" fill="#D7F25C"/>
-
-<g transform="rotate(4 179 68)"><rect x="130" y="30" width="98" height="76" rx="14" fill="#FFFFFF" filter="url(#is1sh)"/><rect x="142" y="42" width="60" height="20" rx="10" fill="#12553A"/><text x="172" y="56" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">+ Nuevo</text><text x="142" y="80" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#14201A" text-anchor="start">Nivel 3,0</text><text x="142" y="96" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#55625A" text-anchor="start">Martes · 19 h</text></g></svg></figure>
-        <h3>Abre o únete a un grupo</h3>
-        <p>Dinos tu nivel, tu zona y cuándo puedes. Clase suelta o cada semana.</p>
-      </div>
-      <div class="step">
-        <figure class="ill step-ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="El grupo se completa con cuatro jugadores"><title>El grupo se completa con cuatro jugadores</title><defs><filter id="is2sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M189.6 66.2 Q201.7 95 186.7 120.8 Q171.7 146.7 145.8 164.6 Q120 182.6 92.8 166 Q65.7 149.3 54.5 122.2 Q43.4 95 50.7 64 Q58 33 89 27.4 Q120 21.8 148.8 29.6 Q177.6 37.4 189.6 66.2 Z" fill="#E6F0EA" opacity="1"/>
-<path d="M70 64 L170 64 L205 160 L35 160 Z" fill="#12553A"/>
-<path d="M70 64 L170 64 L205 160 L35 160 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="65.3" y1="76.8" x2="174.7" y2="76.8" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="43.5" y1="136.6" x2="196.5" y2="136.6" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="120" y1="76.8" x2="120" y2="136.6" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="49.3" y="84.4" width="141.4" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="49.3" y1="94.4" x2="190.7" y2="94.4" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="49.3" y1="84.4" x2="190.7" y2="84.4" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="46.8" y="80.4" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="188.2" y="80.4" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<ellipse cx="95" cy="98" rx="12.6" ry="2.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M92.5 76.2 L88.3 85.4 L89.1 95.5" fill="none" stroke="#F2C7A5" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="90.4" cy="95.9" rx="3.8" ry="2" fill="#FFFFFF"/>
-<path d="M97.5 76.2 L101.7 85.4 L100.9 95.5" fill="none" stroke="#F2C7A5" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="102.1" cy="95.9" rx="3.8" ry="2" fill="#FFFFFF"/>
-<path d="M88.3 71.1 L101.7 71.1 L103 79.1 L95.4 79.1 L95 77 L94.6 79.1 L87 79.1 Z" fill="#14201A" stroke="#14201A" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M89.5 58.1 L88.3 66.1 L93.3 67.8" fill="none" stroke="#F2C7A5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M88.7 56 Q95 53.5 101.3 56 L102.1 72 L87.9 72 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="89.5" cy="59.4" r="2.9" fill="#FFFFFF"/>
-<circle cx="100.5" cy="59.4" r="2.9" fill="#FFFFFF"/>
-<path d="M100.5 58.1 L102.6 66.1 L97.5 67.8" fill="none" stroke="#F2C7A5" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="93.3" y="51" width="3.4" height="4.2" fill="#F2C7A5"/>
-<circle cx="95" cy="48.4" r="5.5" fill="#F2C7A5"/>
-<path d="M89.3 49.3 A5.7 5.7 0 0 1 100.7 49.3 Q97.5 44.7 93.3 46.3 Q90.8 47.2 89.3 49.3 Z" fill="#14201A"/>
-<path d="M89.5 47.2 Q95 45.5 100.5 47.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".9"/>
-
-<ellipse cx="150" cy="98" rx="12.6" ry="2.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M152.5 76.2 L156.7 85.4 L155.9 95.5" fill="none" stroke="#6E4630" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="154.6" cy="95.9" rx="3.8" ry="2" fill="#FFFFFF"/>
-<path d="M147.5 76.2 L143.3 85.4 L144.1 95.5" fill="none" stroke="#6E4630" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="142.9" cy="95.9" rx="3.8" ry="2" fill="#FFFFFF"/>
-<path d="M156.7 71.1 L143.3 71.1 L142 79.1 L149.6 79.1 L150 77 L150.4 79.1 L158 79.1 Z" fill="#14201A" stroke="#14201A" stroke-width="1.3" stroke-linejoin="round"/>
-<path d="M155.5 58.1 L156.7 66.1 L151.7 67.8" fill="none" stroke="#6E4630" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M156.3 56 Q150 53.5 143.7 56 L142.9 72 L157.1 72 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="2.5" stroke-linejoin="round"/>
-<circle cx="155.5" cy="59.4" r="2.9" fill="#D7F25C"/>
-<circle cx="144.5" cy="59.4" r="2.9" fill="#D7F25C"/>
-<path d="M144.5 58.1 L142.4 66.1 L147.5 67.8" fill="none" stroke="#6E4630" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="148.3" y="51" width="3.4" height="4.2" fill="#6E4630"/>
-<circle cx="150" cy="48.4" r="5.5" fill="#6E4630"/>
-<path d="M144.3 49.3 A5.7 5.7 0 0 1 155.7 49.3 Q147.5 44.7 151.7 46.3 Q154.2 47.2 144.3 49.3 Z" fill="#C98B3C"/>
-<path d="M144.5 47.2 Q150 45.5 155.5 47.2" fill="none" stroke="#FFFFFF" stroke-width="1.3" opacity=".9"/>
-
-<ellipse cx="78" cy="156" rx="15" ry="3.5" fill="#0B3D29" opacity="0.22"/>
-<path d="M75 130 L70 141 L71 153" fill="none" stroke="#D9A07A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="72.5" cy="153.5" rx="4.5" ry="2.4" fill="#FFFFFF"/>
-<path d="M81 130 L86 141 L85 153" fill="none" stroke="#D9A07A" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="86.5" cy="153.5" rx="4.5" ry="2.4" fill="#FFFFFF"/>
-<path d="M70 124 L86 124 L87.5 133.5 L78.5 133.5 L78 131 L77.5 133.5 L68.5 133.5 Z" fill="#14201A" stroke="#14201A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M71.5 108.5 L70 118 L76 120" fill="none" stroke="#D9A07A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M70.5 106 Q78 103 85.5 106 L86.5 125 L69.5 125 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="71.5" cy="110" r="3.5" fill="#D7F25C"/>
-<circle cx="84.5" cy="110" r="3.5" fill="#D7F25C"/>
-<path d="M84.5 108.5 L87 118 L81 120" fill="none" stroke="#D9A07A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="76" y="100" width="4" height="5" fill="#D9A07A"/>
-<circle cx="78" cy="97" r="6.5" fill="#D9A07A"/>
-<path d="M71.2 98 A6.8 6.8 0 0 1 84.8 98 Q81 92.5 76 94.5 Q73 95.5 71.2 98 Z" fill="#3B2A1E"/>
-<path d="M71.5 95.5 Q78 93.5 84.5 95.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".9"/>
-
-<ellipse cx="168" cy="156" rx="15" ry="3.5" fill="#0B3D29" opacity="0.22"/>
-<path d="M171 130 L176 141 L175 153" fill="none" stroke="#A86B48" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="173.5" cy="153.5" rx="4.5" ry="2.4" fill="#FFFFFF"/>
-<path d="M165 130 L160 141 L161 153" fill="none" stroke="#A86B48" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="159.5" cy="153.5" rx="4.5" ry="2.4" fill="#FFFFFF"/>
-<path d="M176 124 L160 124 L158.5 133.5 L167.5 133.5 L168 131 L168.5 133.5 L177.5 133.5 Z" fill="#14201A" stroke="#14201A" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M174.5 108.5 L176 118 L170 120" fill="none" stroke="#A86B48" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M175.5 106 Q168 103 160.5 106 L159.5 125 L176.5 125 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-<circle cx="174.5" cy="110" r="3.5" fill="#FFFFFF"/>
-<circle cx="161.5" cy="110" r="3.5" fill="#FFFFFF"/>
-<path d="M161.5 108.5 L159 118 L165 120" fill="none" stroke="#A86B48" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="166" y="100" width="4" height="5" fill="#A86B48"/>
-<circle cx="168" cy="97" r="6.5" fill="#A86B48"/>
-<path d="M161.2 98 A6.8 6.8 0 0 1 174.8 98 Q165 92.5 170 94.5 Q173 95.5 161.2 98 Z" fill="#5A3A22"/>
-<path d="M161.5 95.5 Q168 93.5 174.5 95.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity=".9"/>
-
-<rect x="84" y="14" width="86" height="20" rx="10" fill="#D7F25C"/><text x="127" y="28" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#14201A" text-anchor="middle">4 de 4 · completo</text></svg></figure>
-        <h3>Se completa con cuatro</h3>
-        <p>Juntamos a jugadores de nivel parecido hasta llenar el grupo.</p>
-      </div>
-      <div class="step">
-        <figure class="ill step-ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Entrenadores proponen clase y el grupo elige uno"><title>Entrenadores proponen clase y el grupo elige uno</title><defs><filter id="is3sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M188 72.1 Q200.2 100 185.2 125.1 Q170.2 150.2 145.1 167.7 Q120 185.2 93.3 169.3 Q66.6 153.4 56.2 126.7 Q45.8 100 52.7 69.7 Q59.5 39.5 89.7 33.9 Q120 28.3 147.9 36.3 Q175.7 44.3 188 72.1 Z" fill="#E6F0EA" opacity="1"/>
-<ellipse cx="70" cy="170" rx="26.4" ry="6.2" fill="#0B3D29" opacity="0.22"/>
-<path d="M64.7 124.2 L63 145.4 L62.1 164.7" fill="none" stroke="#D9A07A" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="64.7" cy="165.6" rx="7.9" ry="4.2" fill="#FFFFFF"/>
-<path d="M75.3 124.2 L77 145.4 L77.9 164.7" fill="none" stroke="#D9A07A" stroke-width="9.2" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="80.6" cy="165.6" rx="7.9" ry="4.2" fill="#FFFFFF"/>
-<path d="M55.9 113.7 L84.1 113.7 L86.7 130.4 L70.9 130.4 L70 126 L69.1 130.4 L53.3 130.4 Z" fill="#12553A" stroke="#12553A" stroke-width="2.6" stroke-linejoin="round"/>
-<path d="M58.6 86.4 L59.4 103.1 L71.8 99.6" fill="none" stroke="#D9A07A" stroke-width="7.9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M56.8 82 Q70 76.7 83.2 82 L85 115.4 L55 115.4 Z" fill="#14201A" stroke="#14201A" stroke-width="5.3" stroke-linejoin="round"/>
-<circle cx="58.6" cy="89" r="6.2" fill="#14201A"/>
-<circle cx="81.4" cy="89" r="6.2" fill="#14201A"/>
-<path d="M81.4 86.4 L92.9 85.5 L107 78.5" fill="none" stroke="#D9A07A" stroke-width="7.9" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="66.5" y="71.4" width="7" height="8.8" fill="#D9A07A"/>
-<circle cx="70" cy="66.2" r="11.4" fill="#D9A07A"/>
-<path d="M58.1 65.3 A11.9 11.9 0 0 1 81.9 65.3 Z" fill="#12553A"/>
-<path d="M73.5 64.4 L91.1 65.3 L73.5 67.9 Z" fill="#0B3D29"/>
-<rect x="68.2" y="85.5" width="17.6" height="22.9" rx="2.6" fill="#FFFFFF" transform="rotate(-8 71.8 99.6)"/>
-<rect x="71.8" y="90.8" width="10.6" height="2.1" rx="1" fill="#12553A" transform="rotate(-8 71.8 99.6)"/>
-<rect x="71.8" y="95.2" width="7.9" height="2.1" rx="1" fill="#E6F0EA" transform="rotate(-8 71.8 99.6)"/>
-<path d="M63 82 L70 96.1 L77 82" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
-<circle cx="70" cy="97" r="2.6" fill="#D7F25C"/>
-
-<g transform="rotate(-3 172 51)"><rect x="118" y="26" width="108" height="50" rx="14" fill="#FFFFFF" filter="url(#is3sh)"/><circle cx="138" cy="51" r="13" fill="#FFFFFF"/><clipPath id="av13851"><circle cx="138" cy="51" r="11"/></clipPath><g clip-path="url(#av13851)"><rect x="125" y="38" width="26" height="26" fill="#E6F0EA"/><ellipse cx="138" cy="63.4" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="138" cy="50" r="5.5" fill="#F2C7A5"/><path d="M132.3 50.4 A5.7 5.7 0 0 1 143.7 50.4 Q138 46.1 132.3 50.4 Z" fill="#5A3A22"/></g><text x="156" y="48" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11" font-weight="700" fill="#14201A" text-anchor="start">Laura</text><text x="156" y="63" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#55625A" text-anchor="start">42 €</text></g>
-<g transform="rotate(3 180 113)"><rect x="126" y="88" width="108" height="50" rx="14" fill="#FFFFFF" filter="url(#is3sh)"/><circle cx="146" cy="113" r="13" fill="#FFFFFF"/><clipPath id="av146113"><circle cx="146" cy="113" r="11"/></clipPath><g clip-path="url(#av146113)"><rect x="133" y="100" width="26" height="26" fill="#E6F0EA"/><ellipse cx="146" cy="125.3" rx="9.8" ry="7.2" fill="#12553A"/><circle cx="146" cy="112" r="5.5" fill="#D9A07A"/><path d="M140.3 112.3 A5.7 5.7 0 0 1 151.7 112.3 Q146 108.1 140.3 112.3 Z" fill="#14201A"/></g><text x="164" y="110" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11" font-weight="700" fill="#14201A" text-anchor="start">Marc</text><text x="164" y="125" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#55625A" text-anchor="start">40 €</text><circle cx="222" cy="98" r="10" fill="#D7F25C"/><path d="M217 98l3.5 3.5 6-6.5" fill="none" stroke="#14201A" stroke-width="2.4" stroke-linecap="round"/></g></svg></figure>
-        <h3>Elegís entrenador</h3>
-        <p>Entrenadores verificados os proponen clase, club y hora. El grupo elige.</p>
-      </div>
-      <div class="step">
-        <figure class="ill step-ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 180" role="img" aria-label="Cada uno paga su parte y la pista queda reservada"><title>Cada uno paga su parte y la pista queda reservada</title><defs><filter id="is4sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M188.1 72.4 Q200.9 100 185.4 125 Q170 150 145 167.4 Q120 184.9 93.1 169.4 Q66.2 153.8 56.3 126.9 Q46.4 100 52.9 69.7 Q59.4 39.4 89.7 33.6 Q120 27.9 147.6 36.3 Q175.3 44.7 188.1 72.4 Z" fill="#E6F0EA" opacity="1"/>
-<g transform="translate(64 150) rotate(-24) scale(1.7)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-<circle cx="160" cy="150" r="9" fill="#D7F25C"/><path d="M153.7 143.7 Q161.8 150 153.7 156.3" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
-<g transform="rotate(-4 138 75)"><rect x="78" y="34" width="120" height="82" rx="14" fill="#FFFFFF" filter="url(#is4sh)"/><text x="92" y="58" font-family="'Space Grotesk', Inter, sans-serif" font-size="13" font-weight="800" fill="#14201A" text-anchor="start">Martes 19 h</text><text x="92" y="76" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="500" fill="#55625A" text-anchor="start">Pista 3 reservada</text><rect x="92" y="86" width="78" height="20" rx="10" fill="#D7F25C"/><text x="131" y="100" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#14201A" text-anchor="middle">4 × 17,50 €</text></g>
-<circle cx="196" cy="40" r="15" fill="#12553A"/><path d="M189 40l5 5 9-9" fill="none" stroke="#D7F25C" stroke-width="3" stroke-linecap="round"/></svg></figure>
-        <h3>Cada uno paga y a jugar</h3>
-        <p>Cada uno paga su parte. Con los cuatro pagos, la pista queda reservada.</p>
-      </div>
-    </div>
+    <span class="kicker">Cómo funciona</span>
+    <h2 id="como-t">Del grupo a la pista en cuatro pasos</h2>
+    <p class="lead">Todo pasa en la app. Nadie adelanta el dinero de nadie, y si el grupo no se completa no se cobra nada.</p>
+    <div class="steps"><div class="step"><img src="img/ilustraciones/paso-abrir-grupo.svg" width="240" height="180" alt="Un jugador abre un grupo desde el móvil" loading="lazy"><h3><small>Paso 1</small>Abres un grupo</h3><p>O te unes a uno que ya existe: eliges nivel, zona y cuándo puedes.</p></div><div class="step"><img src="img/ilustraciones/paso-completar.svg" width="240" height="180" alt="Cuatro jugadores en una pista: el grupo está completo" loading="lazy"><h3><small>Paso 2</small>Se completa con cuatro</h3><p>La app junta a jugadores de nivel parecido. Clase suelta o cada semana.</p></div><div class="step"><img src="img/ilustraciones/paso-entrenador.svg" width="240" height="180" alt="Dos entrenadores con sus valoraciones; el grupo elige uno" loading="lazy"><h3><small>Paso 3</small>Elegís entrenador</h3><p>Entrenadores verificados os proponen clase, club y hora. El grupo elige.</p></div><div class="step"><img src="img/ilustraciones/paso-pagar.svg" width="240" height="180" alt="Tarjeta de reserva pagada por los cuatro, con la pista reservada" loading="lazy"><h3><small>Paso 4</small>Cada uno paga su parte</h3><p>Con los cuatro pagos, la clase y la pista quedan reservadas.</p></div></div>
   </div>
 </section>
 
-<section class="band alt" id="jugadores">
-  <div class="wrap aud">
-    <div class="txt">
-      <span class="kicker">Para jugadores</span>
-      <h2>Mejora con gente de tu nivel, al precio de un grupo</h2>
-      <p>Una clase particular es cara y formar un grupo es difícil. Con Entrepadel solo tienes que decir cuándo puedes.</p>
-      <ul class="lst">
-        <li><span><b>Grupos de tu nivel</b><span>Verificamos tu nivel con una captura de la app donde juegas, para que el grupo esté equilibrado.</span></span></li>
-        <li><span><b>Pagas solo tu parte</b><span>Nadie adelanta el dinero de los demás. La reserva se confirma cuando pagan los cuatro.</span></span></li>
-        <li><span><b>Suelto o cada semana</b><span>Prueba una clase o fija tu grupo los martes a la misma hora.</span></span></li>
-        <li><span><b>Valora al entrenador</b><span>Tras cada clase puntúas y comentas. Las valoraciones ayudan a elegir a los siguientes grupos.</span></span></li>
-      </ul>
-    </div>
-    <figure class="ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Una jugadora salta para golpear la bola"><title>Una jugadora salta para golpear la bola</title><defs><filter id="ipsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M428.8 179.1 Q457.6 230 429 281 Q400.4 332 361.8 378.2 Q323.2 424.4 262.6 416.3 Q202.1 408.1 158.6 371.7 Q115 335.3 84 282.7 Q52.9 230 84.4 177.7 Q116 125.4 158.8 87.9 Q201.6 50.4 262.3 43.4 Q322.9 36.5 361.5 82.4 Q400.1 128.2 428.8 179.1 Z" fill="#E6F0EA" opacity="1"/>
-<path d="M110 230 L110 170 L410 170 L410 230 Z" fill="#12553A" opacity=".07"/>
-<line x1="185" y1="170" x2="185" y2="230" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="260" y1="170" x2="260" y2="230" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="335" y1="170" x2="335" y2="230" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="110" y1="170" x2="410" y2="170" stroke="#12553A" stroke-width="3" opacity=".35"/>
-<path d="M110 230 L410 230 L500 400 L20 400 Z" fill="#12553A"/>
-<path d="M110 230 L410 230 L500 400 L20 400 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="98" y1="252.7" x2="422" y2="252.7" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="41.9" y1="358.6" x2="478.1" y2="358.6" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="260" y1="252.7" x2="260" y2="358.6" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="66.2" y="281.5" width="387.7" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="66.2" y1="291.5" x2="453.8" y2="291.5" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="66.2" y1="281.5" x2="453.8" y2="281.5" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="63.7" y="277.5" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="451.3" y="277.5" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<path d="M284 182 C 330 70, 460 80, 470 214" fill="none" stroke="#D7F25C" stroke-width="16" stroke-linecap="round" opacity=".16"/><path d="M284 182 C 330 70, 460 80, 470 214" fill="none" stroke="#D7F25C" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="7 7"/>
-<circle cx="470" cy="222" r="8" fill="#D7F25C"/><path d="M464.4 216.4 Q471.6 222 464.4 227.6" fill="none" stroke="#FFFFFF" stroke-width="1.3"/>
-<ellipse cx="250" cy="380" rx="37.5" ry="8.8" fill="#0B3D29" opacity="0.22"/>
-<path d="M242.5 315 L235 337.5 L242.5 360" fill="none" stroke="#6E4630" stroke-width="13.1" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="246.2" cy="361.2" rx="11.2" ry="6" fill="#FFFFFF"/>
-<path d="M257.5 315 L272.5 330 L277.5 352.5" fill="none" stroke="#6E4630" stroke-width="13.1" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="281.2" cy="353.8" rx="11.2" ry="6" fill="#FFFFFF"/>
-<path d="M230 300 L270 300 L273.8 323.8 L251.2 323.8 L250 317.5 L248.8 323.8 L226.2 323.8 Z" fill="#14201A" stroke="#14201A" stroke-width="3.8" stroke-linejoin="round"/>
-<path d="M233.8 261.2 L220 250 L212.5 227.5" fill="none" stroke="#6E4630" stroke-width="11.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M231.2 255 Q250 247.5 268.8 255 L271.2 302.5 L228.8 302.5 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="7.5" stroke-linejoin="round"/>
-<circle cx="233.8" cy="265" r="8.8" fill="#D7F25C"/>
-<circle cx="266.2" cy="265" r="8.8" fill="#D7F25C"/>
-<path d="M266.2 261.2 L282.5 247.5 L292.5 220" fill="none" stroke="#6E4630" stroke-width="11.2" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="245" y="240" width="10" height="12.5" fill="#6E4630"/>
-<ellipse cx="230" cy="237.5" rx="7.5" ry="12.5" fill="#14201A" transform="rotate(20 230 232.5)"/>
-<circle cx="250" cy="232.5" r="16.2" fill="#6E4630"/>
-<path d="M233.1 235 A16.9 16.9 0 0 1 266.9 235 Q257.5 221.2 245 226.2 Q237.5 228.8 233.1 235 Z" fill="#14201A"/>
-<path d="M233.8 228.8 Q250 223.8 266.2 228.8" fill="none" stroke="#FFFFFF" stroke-width="3.8" opacity=".9"/>
-<g transform="translate(292.5 220) rotate(-20) scale(1.2)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<g transform="rotate(-3 115 97)"><rect x="30" y="60" width="170" height="74" rx="14" fill="#FFFFFF" filter="url(#ipsh)"/><text x="46" y="86" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#55625A" text-anchor="start">Tu nivel</text><text x="46" y="114" font-family="'Space Grotesk', Inter, sans-serif" font-size="26" font-weight="800" fill="#14201A" text-anchor="start">3,2</text><rect x="98" y="96" width="86" height="20" rx="10" fill="#E6F0EA"/><text x="141" y="110" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#12553A" text-anchor="middle">✓ Verificado</text></g></svg></figure>
-  </div>
-</section>
-
-<section class="band" id="entrenadores">
-  <div class="wrap aud rev">
-    <div class="txt">
-      <span class="kicker">Para entrenadores</span>
-      <h2>Alumnos que llegan solos, y tu clase cobrada</h2>
-      <p>Dedica tu tiempo a entrenar, no a cuadrar grupos ni a perseguir pagos.</p>
-      <ul class="lst">
-        <li><span><b>Grupos ya formados</b><span>Ves grupos completos de tu zona y les propones clase, club y hora.</span></span></li>
-        <li><span><b>Cobro asegurado</b><span>Los jugadores pagan antes de la clase. Tú cobras tu tarifa completa.</span></span></li>
-        <li><span><b>Tu agenda y tus ingresos</b><span>Pasa lista, valora el nivel de cada alumno y sigue lo que ganas cada mes.</span></span></li>
-        <li><span><b>Perfil verificado</b><span>Revisamos identidad, titulación y seguro. Tu perfil muestra cómo te valoran tus alumnos.</span></span></li>
-      </ul>
-    </div>
-    <figure class="ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Un entrenador dirige a un grupo de cuatro en la pista"><title>Un entrenador dirige a un grupo de cuatro en la pista</title><defs><filter id="icsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M429.6 169 Q458.8 220 429.5 270.9 Q400.1 321.8 361.5 367.7 Q322.9 413.6 262.3 406.5 Q201.7 399.5 158.8 362.1 Q115.9 324.7 84.4 272.4 Q52.9 220 84 167.4 Q115.1 114.7 158.6 78.2 Q202.1 41.7 262.6 33.7 Q323.1 25.7 361.7 71.9 Q400.3 118 429.6 169 Z" fill="#E6F0EA" opacity="1"/>
-<path d="M200 210 L200 150 L440 150 L440 210 Z" fill="#12553A" opacity=".07"/>
-<line x1="260" y1="150" x2="260" y2="210" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="320" y1="150" x2="320" y2="210" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="380" y1="150" x2="380" y2="210" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="200" y1="150" x2="440" y2="150" stroke="#12553A" stroke-width="3" opacity=".35"/>
-<path d="M200 210 L440 210 L500 390 L150 390 Z" fill="#12553A"/>
-<path d="M200 210 L440 210 L500 390 L150 390 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="193.3" y1="234.1" x2="448" y2="234.1" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="162.2" y1="346.2" x2="485.4" y2="346.2" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="320.7" y1="234.1" x2="323.8" y2="346.2" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="173" y="265.7" width="298.2" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="173" y1="275.7" x2="471.2" y2="275.7" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="173" y1="265.7" x2="471.2" y2="265.7" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="170.5" y="261.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="468.7" y="261.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<ellipse cx="290" cy="250" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M286.7 221.4 L281.2 233.5 L282.3 246.7" fill="none" stroke="#F2C7A5" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="283.9" cy="247.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M293.3 221.4 L298.8 233.5 L297.7 246.7" fill="none" stroke="#F2C7A5" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="299.3" cy="247.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M281.2 214.8 L298.8 214.8 L300.4 225.2 L290.6 225.2 L290 222.5 L289.4 225.2 L279.6 225.2 Z" fill="#14201A" stroke="#14201A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M282.9 197.7 L281.2 208.2 L287.8 210.4" fill="none" stroke="#F2C7A5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M281.8 195 Q290 191.7 298.2 195 L299.4 215.9 L280.6 215.9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="282.9" cy="199.4" r="3.9" fill="#FFFFFF"/>
-<circle cx="297.1" cy="199.4" r="3.9" fill="#FFFFFF"/>
-<path d="M297.1 197.7 L299.9 208.2 L293.3 210.4" fill="none" stroke="#F2C7A5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="287.8" y="188.4" width="4.4" height="5.5" fill="#F2C7A5"/>
-<circle cx="290" cy="185.1" r="7.2" fill="#F2C7A5"/>
-<path d="M282.6 186.2 A7.4 7.4 0 0 1 297.4 186.2 Q293.3 180.1 287.8 182.3 Q284.5 183.4 282.6 186.2 Z" fill="#5A3A22"/>
-<path d="M282.9 183.4 Q290 181.2 297.1 183.4" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(293.3 210.4) rotate(-10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="370" cy="250" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M373.3 221.4 L378.8 233.5 L377.7 246.7" fill="none" stroke="#A86B48" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="376.1" cy="247.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M366.7 221.4 L361.2 233.5 L362.3 246.7" fill="none" stroke="#A86B48" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="360.7" cy="247.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M378.8 214.8 L361.2 214.8 L359.6 225.2 L369.4 225.2 L370 222.5 L370.6 225.2 L380.4 225.2 Z" fill="#14201A" stroke="#14201A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M377.1 197.7 L378.8 208.2 L372.2 210.4" fill="none" stroke="#A86B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M378.2 195 Q370 191.7 361.8 195 L360.6 215.9 L379.4 215.9 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="377.1" cy="199.4" r="3.9" fill="#D7F25C"/>
-<circle cx="362.9" cy="199.4" r="3.9" fill="#D7F25C"/>
-<path d="M362.9 197.7 L360.1 208.2 L366.7 210.4" fill="none" stroke="#A86B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="367.8" y="188.4" width="4.4" height="5.5" fill="#A86B48"/>
-<path d="M365.6 182.9 Q359.6 187.3 361.2 198.3 L365.6 197.2 Q364.5 189.5 366.7 185.1 Z" fill="#C98B3C"/>
-<path d="M374.4 182.9 Q380.4 187.3 378.8 198.3 L374.4 197.2 Q375.5 189.5 373.3 185.1 Z" fill="#C98B3C"/>
-<circle cx="370" cy="185.1" r="7.2" fill="#A86B48"/>
-<path d="M362.6 186.2 A7.4 7.4 0 0 1 377.4 186.2 Q366.7 180.1 372.2 182.3 Q375.5 183.4 362.6 186.2 Z" fill="#C98B3C"/>
-<path d="M362.9 183.4 Q370 181.2 377.1 183.4" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(366.7 210.4) rotate(10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="250" cy="350.5" rx="21" ry="4.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M245.8 314.1 L238.8 329.5 L240.2 346.3" fill="none" stroke="#D9A07A" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="242.3" cy="347" rx="6.3" ry="3.4" fill="#FFFFFF"/>
-<path d="M254.2 314.1 L261.2 329.5 L259.8 346.3" fill="none" stroke="#D9A07A" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="261.9" cy="347" rx="6.3" ry="3.4" fill="#FFFFFF"/>
-<path d="M238.8 305.7 L261.2 305.7 L263.3 319 L250.7 319 L250 315.5 L249.3 319 L236.7 319 Z" fill="#12553A" stroke="#12553A" stroke-width="2.1" stroke-linejoin="round"/>
-<path d="M240.9 284 L238.8 297.3 L247.2 300.1" fill="none" stroke="#D9A07A" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M239.5 280.5 Q250 276.3 260.5 280.5 L261.9 307.1 L238.1 307.1 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="4.2" stroke-linejoin="round"/>
-<circle cx="240.9" cy="286.1" r="4.9" fill="#D7F25C"/>
-<circle cx="259.1" cy="286.1" r="4.9" fill="#D7F25C"/>
-<path d="M259.1 284 L262.6 297.3 L254.2 300.1" fill="none" stroke="#D9A07A" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="247.2" y="272.1" width="5.6" height="7" fill="#D9A07A"/>
-<circle cx="250" cy="267.9" r="9.1" fill="#D9A07A"/>
-<path d="M240.6 269.3 A9.4 9.4 0 0 1 259.4 269.3 Q254.2 261.6 247.2 264.4 Q243 265.8 240.6 269.3 Z" fill="#3B2A1E"/>
-<path d="M240.9 265.8 Q250 263 259.1 265.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" opacity=".9"/>
-<g transform="translate(254.2 300.1) rotate(-10) scale(0.7)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="420" cy="350.5" rx="21" ry="4.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M424.2 314.1 L431.2 329.5 L429.8 346.3" fill="none" stroke="#6E4630" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="427.7" cy="347" rx="6.3" ry="3.4" fill="#FFFFFF"/>
-<path d="M415.8 314.1 L408.8 329.5 L410.2 346.3" fill="none" stroke="#6E4630" stroke-width="7.3" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="408.1" cy="347" rx="6.3" ry="3.4" fill="#FFFFFF"/>
-<path d="M431.2 305.7 L408.8 305.7 L406.7 319 L419.3 319 L420 315.5 L420.7 319 L433.3 319 Z" fill="#12553A" stroke="#12553A" stroke-width="2.1" stroke-linejoin="round"/>
-<path d="M429.1 284 L431.2 297.3 L422.8 300.1" fill="none" stroke="#6E4630" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M430.5 280.5 Q420 276.3 409.5 280.5 L408.1 307.1 L431.9 307.1 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="4.2" stroke-linejoin="round"/>
-<circle cx="429.1" cy="286.1" r="4.9" fill="#FFFFFF"/>
-<circle cx="410.9" cy="286.1" r="4.9" fill="#FFFFFF"/>
-<path d="M410.9 284 L407.4 297.3 L415.8 300.1" fill="none" stroke="#6E4630" stroke-width="6.3" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="417.2" y="272.1" width="5.6" height="7" fill="#6E4630"/>
-<ellipse cx="431.2" cy="270.7" rx="4.2" ry="7" fill="#14201A" transform="rotate(-20 431.2 267.9)"/>
-<circle cx="420" cy="267.9" r="9.1" fill="#6E4630"/>
-<path d="M410.6 269.3 A9.4 9.4 0 0 1 429.4 269.3 Q415.8 261.6 422.8 264.4 Q427 265.8 410.6 269.3 Z" fill="#14201A"/>
-<path d="M410.9 265.8 Q420 263 429.1 265.8" fill="none" stroke="#FFFFFF" stroke-width="2.1" opacity=".9"/>
-<g transform="translate(415.8 300.1) rotate(10) scale(0.7)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="110" cy="400" rx="36" ry="8.4" fill="#0B3D29" opacity="0.22"/>
-<path d="M102.8 337.6 L100.4 366.4 L99.2 392.8" fill="none" stroke="#D9A07A" stroke-width="12.6" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="102.8" cy="394" rx="10.8" ry="5.8" fill="#FFFFFF"/>
-<path d="M117.2 337.6 L119.6 366.4 L120.8 392.8" fill="none" stroke="#D9A07A" stroke-width="12.6" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="124.4" cy="394" rx="10.8" ry="5.8" fill="#FFFFFF"/>
-<path d="M90.8 323.2 L129.2 323.2 L132.8 346 L111.2 346 L110 340 L108.8 346 L87.2 346 Z" fill="#12553A" stroke="#12553A" stroke-width="3.6" stroke-linejoin="round"/>
-<path d="M94.4 286 L95.6 308.8 L112.4 304" fill="none" stroke="#D9A07A" stroke-width="10.8" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M92 280 Q110 272.8 128 280 L130.4 325.6 L89.6 325.6 Z" fill="#14201A" stroke="#14201A" stroke-width="7.2" stroke-linejoin="round"/>
-<circle cx="94.4" cy="289.6" r="8.4" fill="#14201A"/>
-<circle cx="125.6" cy="289.6" r="8.4" fill="#14201A"/>
-<path d="M125.6 286 L141.2 284.8 L160.4 275.2" fill="none" stroke="#D9A07A" stroke-width="10.8" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="105.2" y="265.6" width="9.6" height="12" fill="#D9A07A"/>
-<circle cx="110" cy="258.4" r="15.6" fill="#D9A07A"/>
-<path d="M93.8 257.2 A16.2 16.2 0 0 1 126.2 257.2 Z" fill="#12553A"/>
-<path d="M114.8 256 L138.8 257.2 L114.8 260.8 Z" fill="#0B3D29"/>
-<rect x="107.6" y="284.8" width="24" height="31.2" rx="3.6" fill="#FFFFFF" transform="rotate(-8 112.4 304)"/>
-<rect x="112.4" y="292" width="14.4" height="2.9" rx="1" fill="#12553A" transform="rotate(-8 112.4 304)"/>
-<rect x="112.4" y="298" width="10.8" height="2.9" rx="1" fill="#E6F0EA" transform="rotate(-8 112.4 304)"/>
-<path d="M100.4 280 L110 299.2 L119.6 280" fill="none" stroke="#FFFFFF" stroke-width="1.9"/>
-<circle cx="110" cy="300.4" r="3.6" fill="#D7F25C"/>
-
-<g transform="rotate(3 395 75)"><rect x="300" y="40" width="190" height="70" rx="14" fill="#FFFFFF" filter="url(#icsh)"/><text x="316" y="64" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#55625A" text-anchor="start">Hoy · 19 h · Grupo 3,0</text><text x="316" y="92" font-family="'Space Grotesk', Inter, sans-serif" font-size="22" font-weight="800" fill="#12553A" text-anchor="start">+40 €</text><text x="398" y="92" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="12" font-weight="700" fill="#C9A400" text-anchor="start">★★★★★</text></g></svg></figure>
-  </div>
-</section>
-
-<section class="band alt" id="clubes">
-  <div class="wrap aud">
-    <div class="txt">
-      <span class="kicker">Para clubes</span>
-      <h2>Vuestras horas valle, con grupos que pagan la pista</h2>
-      <p>Elegís qué franjas ofrecéis y a qué precio. Entrepadel lleva grupos de cuatro con entrenador y os paga la pista. Sin formar grupos ni cobrar a nadie.</p>
-      <ul class="lst">
-        <li><span><b>Horas vacías ocupadas</b><span>Solo llegan grupos a las franjas que vosotros decidís.</span></span></li>
-        <li><span><b>Jugadores nuevos</b><span>Gente que hoy no reserva porque no tiene grupo.</span></span></li>
-        <li><span><b>Panel del club</b><span>Vuestros entrenadores, las clases reservadas y vuestros datos.</span></span></li>
-        <li><span><b>Piloto en 2027</b><span>Tres meses, sin comisión para el club y sin exclusividad.</span></span></li>
-      </ul>
-    </div>
-    <figure class="ill"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 420" role="img" aria-label="Dos pistas del club con grupos entrenando y el calendario de la semana"><title>Dos pistas del club con grupos entrenando y el calendario de la semana</title><defs><filter id="iclsh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#0B3D29" flood-opacity=".22"/></filter></defs><path d="M431.1 168.7 Q461.1 220 430.5 270.8 Q399.9 321.6 361.1 366.7 Q322.3 411.8 261.6 407 Q200.8 402.2 159.1 362.9 Q117.4 323.6 85.3 271.8 Q53.2 220 83.2 166.7 Q113.2 113.4 158.1 78.9 Q202.9 44.3 263.2 34.4 Q323.6 24.4 362.3 70.9 Q401.1 117.5 431.1 168.7 Z" fill="#E6F0EA" opacity="1"/>
-<path d="M70 250 L70 190 L230 190 L230 250 Z" fill="#12553A" opacity=".07"/>
-<line x1="110" y1="190" x2="110" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="150" y1="190" x2="150" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="190" y1="190" x2="190" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="70" y1="190" x2="230" y2="190" stroke="#12553A" stroke-width="3" opacity=".35"/>
-<path d="M70 250 L230 250 L250 380 L30 380 Z" fill="#12553A"/>
-<path d="M70 250 L230 250 L250 380 L30 380 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="64.7" y1="267.4" x2="232.7" y2="267.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="39.7" y1="348.4" x2="245.1" y2="348.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="148.7" y1="267.4" x2="142.4" y2="348.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="47.2" y="284.7" width="197.2" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="47.2" y1="294.7" x2="244.4" y2="294.7" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="47.2" y1="284.7" x2="244.4" y2="284.7" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="44.7" y="280.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="241.9" y="280.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<path d="M270 250 L270 190 L430 190 L430 250 Z" fill="#12553A" opacity=".07"/>
-<line x1="310" y1="190" x2="310" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="350" y1="190" x2="350" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="390" y1="190" x2="390" y2="250" stroke="#12553A" stroke-width="2" opacity=".25"/>
-<line x1="270" y1="190" x2="430" y2="190" stroke="#12553A" stroke-width="3" opacity=".35"/>
-<path d="M270 250 L430 250 L470 380 L250 380 Z" fill="#12553A"/>
-<path d="M270 250 L430 250 L470 380 L250 380 Z" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
-<line x1="267.3" y1="267.4" x2="435.3" y2="267.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="254.9" y1="348.4" x2="460.3" y2="348.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<line x1="351.3" y1="267.4" x2="357.6" y2="348.4" stroke="#FFFFFF" stroke-width="2.6"/>
-<rect x="255.6" y="284.7" width="197.2" height="20" fill="#0B3D29" opacity=".18"/>
-<line x1="255.6" y1="294.7" x2="452.8" y2="294.7" stroke="#FFFFFF" stroke-width="10" stroke-dasharray="2.5 3.5" opacity=".28"/>
-<line x1="255.6" y1="284.7" x2="452.8" y2="284.7" stroke="#FFFFFF" stroke-width="3.5"/>
-<rect x="253.1" y="280.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<rect x="450.3" y="280.7" width="5" height="26" rx="2" fill="#FFFFFF"/>
-<ellipse cx="110" cy="360" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M106.7 331.4 L101.2 343.5 L102.3 356.7" fill="none" stroke="#F2C7A5" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="104" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M113.3 331.4 L118.8 343.5 L117.7 356.7" fill="none" stroke="#F2C7A5" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="119.4" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M101.2 324.8 L118.8 324.8 L120.5 335.2 L110.5 335.2 L110 332.5 L109.5 335.2 L99.5 335.2 Z" fill="#14201A" stroke="#14201A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M102.8 307.8 L101.2 318.2 L107.8 320.4" fill="none" stroke="#F2C7A5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M101.8 305 Q110 301.7 118.2 305 L119.3 325.9 L100.7 325.9 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="102.8" cy="309.4" r="3.9" fill="#D7F25C"/>
-<circle cx="117.2" cy="309.4" r="3.9" fill="#D7F25C"/>
-<path d="M117.2 307.8 L119.9 318.2 L113.3 320.4" fill="none" stroke="#F2C7A5" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="107.8" y="298.4" width="4.4" height="5.5" fill="#F2C7A5"/>
-<circle cx="110" cy="295.1" r="7.2" fill="#F2C7A5"/>
-<path d="M102.6 296.2 A7.4 7.4 0 0 1 117.4 296.2 Q113.3 290.2 107.8 292.4 Q104.5 293.5 102.6 296.2 Z" fill="#14201A"/>
-<path d="M102.8 293.5 Q110 291.2 117.2 293.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(113.3 320.4) rotate(-10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="190" cy="360" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M193.3 331.4 L198.8 343.5 L197.7 356.7" fill="none" stroke="#A86B48" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="196" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M186.7 331.4 L181.2 343.5 L182.3 356.7" fill="none" stroke="#A86B48" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="180.7" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M198.8 324.8 L181.2 324.8 L179.6 335.2 L189.4 335.2 L190 332.5 L190.6 335.2 L200.4 335.2 Z" fill="#14201A" stroke="#14201A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M197.2 307.8 L198.8 318.2 L192.2 320.4" fill="none" stroke="#A86B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M198.2 305 Q190 301.7 181.8 305 L180.7 325.9 L199.3 325.9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="197.2" cy="309.4" r="3.9" fill="#FFFFFF"/>
-<circle cx="182.8" cy="309.4" r="3.9" fill="#FFFFFF"/>
-<path d="M182.8 307.8 L180.1 318.2 L186.7 320.4" fill="none" stroke="#A86B48" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="187.8" y="298.4" width="4.4" height="5.5" fill="#A86B48"/>
-<ellipse cx="198.8" cy="297.3" rx="3.3" ry="5.5" fill="#C98B3C" transform="rotate(-20 198.8 295.1)"/>
-<circle cx="190" cy="295.1" r="7.2" fill="#A86B48"/>
-<path d="M182.6 296.2 A7.4 7.4 0 0 1 197.4 296.2 Q186.7 290.2 192.2 292.4 Q195.5 293.5 182.6 296.2 Z" fill="#C98B3C"/>
-<path d="M182.8 293.5 Q190 291.2 197.2 293.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(186.7 320.4) rotate(10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="330" cy="360" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M326.7 331.4 L321.2 343.5 L322.3 356.7" fill="none" stroke="#D9A07A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="323.9" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M333.3 331.4 L338.8 343.5 L337.7 356.7" fill="none" stroke="#D9A07A" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="339.3" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M321.2 324.8 L338.8 324.8 L340.4 335.2 L330.6 335.2 L330 332.5 L329.4 335.2 L319.6 335.2 Z" fill="#12553A" stroke="#12553A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M322.9 307.8 L321.2 318.2 L327.8 320.4" fill="none" stroke="#D9A07A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M321.8 305 Q330 301.7 338.2 305 L339.4 325.9 L320.6 325.9 Z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="322.9" cy="309.4" r="3.9" fill="#FFFFFF"/>
-<circle cx="337.1" cy="309.4" r="3.9" fill="#FFFFFF"/>
-<path d="M337.1 307.8 L339.9 318.2 L333.3 320.4" fill="none" stroke="#D9A07A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="327.8" y="298.4" width="4.4" height="5.5" fill="#D9A07A"/>
-<path d="M325.6 292.9 Q319.6 297.3 321.2 308.3 L325.6 307.2 Q324.5 299.5 326.7 295.1 Z" fill="#3B2A1E"/>
-<path d="M334.4 292.9 Q340.4 297.3 338.8 308.3 L334.4 307.2 Q335.5 299.5 333.3 295.1 Z" fill="#3B2A1E"/>
-<circle cx="330" cy="295.1" r="7.2" fill="#D9A07A"/>
-<path d="M322.6 296.2 A7.4 7.4 0 0 1 337.4 296.2 Q333.3 290.2 327.8 292.4 Q324.5 293.5 322.6 296.2 Z" fill="#3B2A1E"/>
-<path d="M322.9 293.5 Q330 291.2 337.1 293.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(333.3 320.4) rotate(-10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#D7F25C" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#D7F25C"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<ellipse cx="410" cy="360" rx="16.5" ry="3.9" fill="#0B3D29" opacity="0.22"/>
-<path d="M413.3 331.4 L418.8 343.5 L417.7 356.7" fill="none" stroke="#6E4630" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="416.1" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M406.7 331.4 L401.2 343.5 L402.3 356.7" fill="none" stroke="#6E4630" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/>
-<ellipse cx="400.7" cy="357.2" rx="5" ry="2.6" fill="#FFFFFF"/>
-<path d="M418.8 324.8 L401.2 324.8 L399.6 335.2 L409.4 335.2 L410 332.5 L410.6 335.2 L420.4 335.2 Z" fill="#12553A" stroke="#12553A" stroke-width="1.7" stroke-linejoin="round"/>
-<path d="M417.1 307.8 L418.8 318.2 L412.2 320.4" fill="none" stroke="#6E4630" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M418.2 305 Q410 301.7 401.8 305 L400.6 325.9 L419.4 325.9 Z" fill="#D7F25C" stroke="#D7F25C" stroke-width="3.3" stroke-linejoin="round"/>
-<circle cx="417.1" cy="309.4" r="3.9" fill="#D7F25C"/>
-<circle cx="402.9" cy="309.4" r="3.9" fill="#D7F25C"/>
-<path d="M402.9 307.8 L400.1 318.2 L406.7 320.4" fill="none" stroke="#6E4630" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="407.8" y="298.4" width="4.4" height="5.5" fill="#6E4630"/>
-<circle cx="410" cy="295.1" r="7.2" fill="#6E4630"/>
-<path d="M402.6 296.2 A7.4 7.4 0 0 1 417.4 296.2 Q406.7 290.2 412.2 292.4 Q415.5 293.5 402.6 296.2 Z" fill="#5A3A22"/>
-<path d="M402.9 293.5 Q410 291.2 417.1 293.5" fill="none" stroke="#FFFFFF" stroke-width="1.7" opacity=".9"/>
-<g transform="translate(406.7 320.4) rotate(10) scale(0.6)"><rect x="-2.6" y="-14" width="5.2" height="18" rx="2.6" fill="#14201A"/><path d="M-4 -13 L0 -17 L4 -13" fill="none" stroke="#FFFFFF" stroke-width="3"/><ellipse cx="0" cy="-31" rx="12.5" ry="15.5" fill="#FFFFFF"/><circle cx="-5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-34" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="0" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="5" cy="-28" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-40" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="-2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/><circle cx="2.5" cy="-22" r="1.6" fill="#0B3D29" opacity=".35"/></g>
-
-<g transform="rotate(-3 181 122)"><rect x="86" y="30" width="190" height="184" rx="14" fill="#FFFFFF" filter="url(#iclsh)"/><text x="106" y="60" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="12" font-weight="700" fill="#14201A" text-anchor="start">Pista 3 · semana</text><rect x="106" y="78" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="136" y="78" width="24" height="16" rx="4" fill="#D7F25C"/><rect x="166" y="78" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="196" y="78" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="226" y="78" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="106" y="100" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="136" y="100" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="166" y="100" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="196" y="100" width="24" height="16" rx="4" fill="#D7F25C"/><rect x="226" y="100" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="106" y="122" width="24" height="16" rx="4" fill="#D7F25C"/><rect x="136" y="122" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="166" y="122" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="196" y="122" width="24" height="16" rx="4" fill="#E6F0EA"/><rect x="226" y="122" width="24" height="16" rx="4" fill="#D7F25C"/><rect x="106" y="144" width="24" height="16" rx="4" fill="#12553A"/><rect x="136" y="144" width="24" height="16" rx="4" fill="#12553A"/><rect x="166" y="144" width="24" height="16" rx="4" fill="#D7F25C"/><rect x="196" y="144" width="24" height="16" rx="4" fill="#12553A"/><rect x="226" y="144" width="24" height="16" rx="4" fill="#12553A"/><text x="106" y="200" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11" font-weight="600" fill="#12553A" text-anchor="start">5 huecos llenos</text></g>
-<g transform="rotate(3 385 149)"><rect x="300" y="120" width="170" height="58" rx="14" fill="#FFFFFF" filter="url(#iclsh)"/><text x="316" y="144" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#14201A" text-anchor="start">Martes 10 h</text><text x="316" y="164" font-family="Inter, 'Space Grotesk', system-ui, sans-serif" font-size="11" font-weight="600" fill="#12553A" text-anchor="start">Reservada · pagada</text></g></svg></figure>
-  </div>
-</section>
-
-<section class="band" id="precio">
-  <div class="wrap aud">
-    <div class="txt">
-      <h2>Un precio claro, dividido entre cuatro</h2>
-      <p>Clase del entrenador, pista del club y un pequeño servicio de Entrepadel. Antes de pagar ves exactamente qué parte va a cada uno.</p>
-      <p class="small">Precio de ejemplo para una clase de una hora. Cada entrenador y cada club fijan su tarifa.</p>
-    </div>
-    <div class="money">
-      <div class="total"><b>17,50 €</b><span>por jugador</span></div>
-      <div class="bar" role="img" aria-label="Clase 40 euros, pista 24 euros, servicio 6 euros">
-        <div style="width:57.1%;background:#12553A;color:#F2F7F1">Clase 40 €</div>
-        <div style="width:34.3%;background:#D7F25C;color:#14201A">Pista 24 €</div>
-        <div style="width:8.6%;background:var(--chip);color:var(--ink)">6 €</div>
-      </div>
-      <div class="rows">
-        <div><span><i class="sw" style="background:#12553A"></i>Clase, para el entrenador</span><span>40,00 €</span></div>
-        <div><span><i class="sw" style="background:#D7F25C"></i>Pista, para el club</span><span>24,00 €</span></div>
-        <div><span><i class="sw" style="background:var(--chip)"></i>Servicio de Entrepadel</span><span>6,00 €</span></div>
-        <div><b>Total del grupo</b><span>70,00 €</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band alt">
+<section class="band" aria-labelledby="para-t">
   <div class="wrap">
-    <h2>Pensado para que todos confíen</h2>
+    <span class="kicker">Para quién</span>
+    <h2 id="para-t">Elige tu página</h2>
+    <div class="grid3">
+      <article class="aud"><img src="img/ilustraciones/jugadores.svg" width="416" height="336" alt="Una jugadora golpea la bola, que cae en el campo contrario" loading="lazy"><div class="in"><h3>Jugadores</h3><ul class="lst"><li><div><b>Entrenas aunque no tengas grupo</b></div></li><li><div><b>Con gente de tu nivel, verificado</b></div></li><li><div><b>Pagas solo tu parte</b></div></li></ul><a class="btn dark" href="jugadores/index.html">Para jugadores</a></div></article>
+      <article class="aud"><img src="img/ilustraciones/entrenadores.svg" width="416" height="336" alt="Un entrenador dirige a un grupo de cuatro en la pista" loading="lazy"><div class="in"><h3>Entrenadores</h3><ul class="lst"><li><div><b>Grupos de cuatro ya formados</b></div></li><li><div><b>La clase se cobra antes de empezar</b></div></li><li><div><b>Al principio, sin coste para ti</b></div></li></ul><a class="btn dark" href="entrenadores/index.html">Para entrenadores</a></div></article>
+      <article class="aud"><img src="img/ilustraciones/clubes.svg" width="416" height="336" alt="Dos pistas de un club con grupos entrenando y el calendario de la semana" loading="lazy"><div class="in"><h3>Clubes</h3><ul class="lst"><li><div><b>Horas valle ocupadas</b></div></li><li><div><b>La pista se paga siempre</b></div></li><li><div><b>Cero gestión para vuestro equipo</b></div></li></ul><a class="btn dark" href="clubes/index.html">Para clubes</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" aria-labelledby="conf-t">
+  <div class="wrap">
+    <span class="kicker">Confianza</span>
+    <h2 id="conf-t">Para que entrenar con desconocidos salga bien</h2>
     <div class="trust">
-      <div><h3>Entrenadores verificados</h3><p>Identidad, titulación y seguro de responsabilidad civil revisados antes de dar clase.</p></div>
-      <div><h3>Niveles verificados</h3><p>Cada jugador acredita su nivel para que los grupos estén equilibrados.</p></div>
-      <div><h3>Pagos protegidos</h3><p>El dinero se guarda en una plataforma de pagos hasta que se confirma la clase.</p></div>
-      <div><h3>Valoraciones reales</h3><p>Solo puede valorar quien ha ido a la clase.</p></div>
+      <div><h3>Entrenadores verificados</h3><p>Revisamos identidad, titulación, seguro de responsabilidad civil y certificado de delitos sexuales.</p></div>
+      <div><h3>Niveles revisados</h3><p>Cada jugador envía una captura de su nivel y la revisamos a mano. Así los grupos están equilibrados.</p></div>
+      <div><h3>Pagos protegidos</h3><p>No se cobra a nadie hasta que el grupo está completo. Si no se completa, no pagas nada.</p></div>
+      <div><h3>Valoraciones reales</h3><p>Solo puede valorar a un entrenador quien ha ido a su clase.</p></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="dudas">
-  <div class="wrap faq">
-    <div>
-      <h2>Dudas frecuentes</h2>
-      <p class="lead">Elige quién eres.</p>
-    </div>
-    <div>
-      <div class="tabs" role="tablist" aria-label="Tipo de usuario" id="tabs"></div>
-      <div id="faq" role="tabpanel"></div>
-    </div>
-  </div>
-</section>
+<section class="band" id="lista" aria-labelledby="lista-t"><div class="wrap"><div class="join"><div><h2 id="lista-t">Llegamos en 2027. ¿Te avisamos?</h2><p>Apúntate a la lista de espera y dinos dónde juegas o das clase. Nos ayuda a decidir en qué clubes empezamos.</p><ol class="time" style="margin-top:22px">
+<li class="now"><div><b>Ahora</b><span>Preparamos la app y hablamos con clubes y entrenadores.</span></div></li>
+<li><div><b>Principios de 2027</b><span>Acuerdos con los primeros clubes del piloto.</span></div></li>
+<li><div><b>Primavera de 2027</b><span>Primeras clases, en dos o tres clubes.</span></div></li>
+</ol></div><div class="formbox" data-waitlist=""><div class="switch" role="group" aria-label="Elige tu perfil"></div><div class="formarea"></div><p class="small" style="margin:12px 0 0">Usaremos tus datos solo para avisarte del lanzamiento y, si lo marcas, para enviarte novedades. Más información en la <a href="privacidad.html">política de privacidad</a>.</p></div></div></div></section>
 
-<section class="band" id="contacto" style="padding-top:0">
-  <div class="wrap launch">
-    <div>
-      <h2>Empezamos en 2027</h2>
-      <p>Arrancamos con unos pocos clubes y sus entrenadores. Si quieres jugar, entrenar o que tu club esté entre los primeros, escríbenos.</p>
-      <div class="contact" id="contact"></div>
-    </div>
-    <ol class="time">
-      <li class="now"><span><b>Invierno 2027</b><span>Visitas a clubes y entrenadores</span></span></li>
-      <li><span><b>Inicio de la primavera</b><span>Acuerdos piloto con los primeros clubes</span></span></li>
-      <li><span><b>Primavera 2027</b><span>Primeras clases con la app</span></span></li>
-      <li><span><b>Después del piloto</b><span>Más clubes y más zonas</span></span></li>
-    </ol>
-  </div>
-</section>
+<section class="band" id="dudas" aria-labelledby="dudas-t"><div class="wrap faq"><div><h2 id="dudas-t">Dudas generales</h2><p class="lead">Lo que más nos preguntan. En cada página hay dudas concretas para jugadores, entrenadores y clubes.</p></div><div><details open><summary>¿Qué es Entrepadel?</summary><p>Una app que junta a jugadores de pádel de nivel parecido en grupos de cuatro, les busca un entrenador verificado y reserva la pista en un club. Cada jugador paga solo su parte.</p></details><details><summary>¿Dónde estará?</summary><p>Empezamos en 2027 con un piloto en dos o tres clubes. Si te apuntas a la lista de espera y nos dices tu zona, nos ayudas a decidir dónde abrimos primero.</p></details><details><summary>¿Cuándo empieza?</summary><p>Si todo va según lo previsto, las primeras clases serán en la primavera de 2027. Si estás en la lista de espera, te avisaremos antes que a nadie.</p></details><details><summary>¿Cómo se paga?</summary><p>Cada jugador paga su parte en la app. Antes de pagar ves qué va a la clase, qué a la pista y qué al servicio de Entrepadel. Si el grupo no se completa, no se cobra nada.</p></details></div></div></section>
 </main>
-
 <footer>
   <div class="wrap">
-    <span><b>Entrepadel</b> · Grupos de pádel con entrenador</span>
-    <nav aria-label="Legal"><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a><a href="#contacto">Contacto</a></nav>
+    <div><img src="img/logo-sobre-verde.svg" width="146" height="30" alt="Entrepadel"><p>Grupos de pádel de cuatro, con entrenador verificado y pista reservada. Cada uno paga su parte. Llegamos en 2027.</p></div>
+    <div><h2>La web</h2><nav aria-label="Páginas"><a href="index.html">Inicio</a><a href="jugadores/index.html">Para jugadores</a><a href="entrenadores/index.html">Para entrenadores</a><a href="clubes/index.html">Para clubes</a></nav></div>
+    <div><h2>Contacto y legal</h2><nav aria-label="Contacto y legal"><span data-contact-links style="display:grid;gap:6px"></span><a href="aviso-legal.html">Aviso legal</a><a href="privacidad.html">Privacidad</a></nav></div>
+    <p class="legal">© <span id="year">2026</span> Entrepadel. Proyecto en preparación: los detalles pueden cambiar antes del lanzamiento.</p>
   </div>
 </footer>
-
-<script>
-{
-  // Rellena aquí los canales de contacto cuando existan. Los vacíos no se muestran.
-  const CONTACT = {
-    email: '',      // p. ej. 'hola@entrepadel.es'
-    whatsapp: '',   // solo números con prefijo, p. ej. '34600000000'
-    instagram: ''   // usuario sin @, p. ej. 'entrepadel'
-  };
-
-  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const btns = [];
-  if (CONTACT.email) btns.push(`<a class="btn" href="mailto:${esc(CONTACT.email)}">${esc(CONTACT.email)}</a>`);
-  if (CONTACT.whatsapp) btns.push(`<a class="btn ghost" href="https://wa.me/${esc(CONTACT.whatsapp)}">WhatsApp</a>`);
-  if (CONTACT.instagram) btns.push(`<a class="btn ghost" href="https://instagram.com/${esc(CONTACT.instagram)}">Instagram</a>`);
-  document.getElementById('contact').innerHTML = btns.length ? btns.join('') :
-    '<div class="soon">Muy pronto: email, WhatsApp e Instagram de Entrepadel.</div>';
-
-  const cols = ['#12553A','#2F7D57','#C9A400','#55625A'];
-  const pplEl = document.getElementById('ppl'); if (pplEl) pplEl.innerHTML = ['AL','JM','SR','TÚ'].map((n,i) =>
-    `<span style="background:${cols[i]};animation-delay:${.3+i*.18}s">${n}</span>`).join('');
-
-  const days = ['L','M','X','J','V'], hrs = [9,10,11,12,16,17,18,19,20];
-  const ep = {'10-1':1,'10-3':1,'11-0':1,'16-2':1,'17-1':1,'17-4':1,'12-4':1};
-  let w = '<span></span>' + days.map(d => `<span class="d">${d}</span>`).join('');
-  for (const h of hrs) {
-    w += `<span class="t">${h}h</span>`;
-    days.forEach((d,i) => { const k = h+'-'+i; w += `<i class="${ep[k] ? 'e' : (h>=18||h===9) ? '' : 'f'}"></i>`; });
-  }
-  const weekEl = document.getElementById('week'); if (weekEl) weekEl.innerHTML = w;
-
-  const FAQ = {
-    'Jugador': [
-      ['¿Necesito tener grupo?', 'No. Esa es la idea: te unes a un grupo abierto o abres uno, y la app lo completa con jugadores de tu nivel.'],
-      ['¿Cómo sabéis mi nivel?', 'Te pedimos una captura de tu nivel en la app donde juegas habitualmente. La revisamos y queda marcada como verificada en tu perfil.'],
-      ['¿Qué pasa si el grupo no se completa?', 'No se cobra nada ni se reserva pista. Puedes esperar a que entre alguien más o probar otro horario.'],
-      ['¿Puedo cancelar?', 'Sí, con antelación. Las condiciones exactas de cancelación y reembolso se verán antes de pagar.']
-    ],
-    'Entrenador': [
-      ['¿Qué necesito para darme de alta?', 'Tu identidad, tu titulación de entrenador y un seguro de responsabilidad civil. Lo revisamos antes de que puedas proponer clases.'],
-      ['¿Quién fija el precio?', 'Tú. Propones tu tarifa a cada grupo y el grupo decide.'],
-      ['¿Cuándo cobro?', 'Los jugadores pagan antes de la clase y recibes tu parte después de darla.'],
-      ['Ya trabajo en un club. ¿Puedo usarlo?', 'Sí. Puedes proponer clases en los clubes donde ya das clase, si el club participa.']
-    ],
-    'Club': [
-      ['¿Qué tiene que hacer el club?', 'Elegir qué franjas ofrece, el precio de la pista y una persona de contacto. Nada más.'],
-      ['¿Hay que cambiar el software de reservas?', 'No. En el piloto bloqueamos la pista en vuestro sistema de la forma que os resulte más cómoda.'],
-      ['¿Cuánto cuesta?', 'Durante el piloto de 3 meses, nada para el club. Cobráis vuestra pista como siempre.'],
-      ['¿Compite con nuestros entrenadores?', 'Al contrario: vuestros entrenadores pueden darse de alta y tener prioridad en vuestras pistas.']
-    ]
-  };
-  const tabs = document.getElementById('tabs'), faq = document.getElementById('faq');
-  const show = k => {
-    tabs.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
-    faq.innerHTML = FAQ[k].map(([q,a],i) => `<details${i?'':' open'}><summary>${q}</summary><p>${a}</p></details>`).join('');
-  };
-  tabs.innerHTML = Object.keys(FAQ).map(k => `<button role="tab" data-k="${k}" aria-selected="false">${k}</button>`).join('');
-  tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(b.dataset.k); });
-  show('Jugador');
-}
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
